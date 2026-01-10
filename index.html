@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Анна Петрович</title>
 <meta http-equiv="Accept-CH" content="Sec-CH-UA-Platform-Version, Sec-CH-UA-Model">
-<link rel="canonical" href="https://anna-key.squarespace.com/">
+
 <meta property="og:site_name" content="Анна Петрович">
 <meta property="og:title" content="Анна Петрович">
 <meta property="og:url" content="https://anna-key.squarespace.com">
@@ -142,7 +142,255 @@
         scroll-margin-top: 80px; 
       }
     </style>
-    </head>
+    
+    <style>
+      /* Fade-in Animations */
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      /* Smooth Scrolling */
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      /* Accordion Fixes */
+      .list-item-content__description {
+        display: none !important; height: auto !important; opacity: 1 !important;
+      }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Reveal on scroll
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        // Accordion toggle
+        document.body.addEventListener('click', function(e) {
+            const trigger = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trigger && item) {
+                e.preventDefault(); e.stopPropagation();
+                item.classList.toggle('is-open');
+            }
+        }, true);
+    });
+    </script>
+    <style>
+      /* Fade-in Animations */
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      /* Smooth Scrolling */
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      /* Accordion Fixes */
+      .list-item-content__description {
+        display: none !important; height: auto !important; opacity: 1 !important;
+      }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Reveal on scroll
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        // Accordion toggle
+        document.body.addEventListener('click', function(e) {
+            const trigger = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trigger && item) {
+                e.preventDefault(); e.stopPropagation();
+                item.classList.toggle('is-open');
+            }
+        }, true);
+    });
+    </script>
+    <style>
+      /* Fade-in Animations */
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      /* Smooth Scrolling */
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      /* Accordion Fixes */
+      .list-item-content__description {
+        display: none !important; height: auto !important; opacity: 1 !important;
+      }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Reveal on scroll
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        // Accordion toggle
+        document.body.addEventListener('click', function(e) {
+            const trigger = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trigger && item) {
+                e.preventDefault(); e.stopPropagation();
+                item.classList.toggle('is-open');
+            }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Fade-in Animation Observer
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        // Accordion Toggle
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script></head>
  <body id="collection-693350f50f874e50e311ee3b" class="form-use-theme-colors form-field-style-solid form-field-shape-pill form-field-border-none form-field-checkbox-type-icon form-field-checkbox-fill-solid form-field-checkbox-color-normal form-field-checkbox-shape-pill form-field-checkbox-layout-stack form-field-radio-type-icon form-field-radio-fill-solid form-field-radio-color-normal form-field-radio-shape-pill form-field-radio-layout-stack form-field-survey-fill-solid form-field-survey-color-normal form-field-survey-shape-pill form-field-hover-focus-outline form-submit-button-style-label tweak-portfolio-grid-overlay-width-full tweak-portfolio-grid-overlay-height-large tweak-portfolio-grid-overlay-image-aspect-ratio-11-square tweak-portfolio-grid-overlay-text-placement-center tweak-portfolio-grid-overlay-show-text-after-hover image-block-poster-text-alignment-center image-block-card-content-position-center image-block-card-text-alignment-left image-block-overlap-content-position-center image-block-overlap-text-alignment-left image-block-collage-content-position-center image-block-collage-text-alignment-center image-block-stack-text-alignment-left tweak-blog-single-column-width-inset tweak-blog-single-column-text-alignment-center tweak-blog-single-column-image-placement-above tweak-blog-single-column-delimiter-bullet tweak-blog-single-column-read-more-style-show tweak-blog-single-column-primary-meta-categories tweak-blog-single-column-secondary-meta-date tweak-blog-single-column-meta-position-top tweak-blog-single-column-content-full-post tweak-blog-item-width-narrow tweak-blog-item-text-alignment-left tweak-blog-item-meta-position-above-title tweak-blog-item-show-date tweak-blog-item-delimiter-bullet primary-button-style-outline primary-button-shape-pill secondary-button-style-solid secondary-button-shape-pill tertiary-button-style-outline tertiary-button-shape-pill tweak-events-stacked-width-inset tweak-events-stacked-height-medium tweak-events-stacked-show-past-events tweak-events-stacked-show-thumbnails tweak-events-stacked-thumbnail-size-11-square tweak-events-stacked-date-style-with-text tweak-events-stacked-show-time tweak-events-stacked-show-location tweak-events-stacked-ical-gcal-links tweak-events-stacked-show-excerpt tweak-blog-basic-grid-width-full tweak-blog-basic-grid-image-aspect-ratio-32-standard tweak-blog-basic-grid-text-alignment-left tweak-blog-basic-grid-delimiter-bullet tweak-blog-basic-grid-image-placement-above tweak-blog-basic-grid-read-more-style-show tweak-blog-basic-grid-primary-meta-categories tweak-blog-basic-grid-secondary-meta-date tweak-blog-basic-grid-excerpt-show header-overlay-alignment-left tweak-portfolio-index-background-link-format-stacked tweak-portfolio-index-background-width-full tweak-portfolio-index-background-height-large tweak-portfolio-index-background-vertical-alignment-middle tweak-portfolio-index-background-horizontal-alignment-center tweak-portfolio-index-background-delimiter-none tweak-portfolio-index-background-animation-type-fade tweak-portfolio-index-background-animation-duration-medium tweak-portfolio-hover-follow-layout-inline tweak-portfolio-hover-follow-delimiter-bullet tweak-portfolio-hover-follow-animation-type-fade tweak-portfolio-hover-follow-animation-duration-fast tweak-portfolio-hover-static-layout-inline tweak-portfolio-hover-static-front tweak-portfolio-hover-static-delimiter-hyphen tweak-portfolio-hover-static-animation-type-fade tweak-portfolio-hover-static-animation-duration-fast tweak-blog-alternating-side-by-side-width-full tweak-blog-alternating-side-by-side-image-aspect-ratio-11-square tweak-blog-alternating-side-by-side-text-alignment-left tweak-blog-alternating-side-by-side-read-more-style-hide tweak-blog-alternating-side-by-side-image-text-alignment-middle tweak-blog-alternating-side-by-side-delimiter-bullet tweak-blog-alternating-side-by-side-meta-position-top tweak-blog-alternating-side-by-side-primary-meta-categories tweak-blog-alternating-side-by-side-secondary-meta-date tweak-blog-alternating-side-by-side-excerpt-show tweak-global-animations-enabled tweak-global-animations-complexity-level-detailed tweak-global-animations-animation-style-fade tweak-global-animations-animation-type-fade tweak-global-animations-animation-curve-ease tweak-blog-masonry-width-inset tweak-blog-masonry-text-alignment-center tweak-blog-masonry-primary-meta-categories tweak-blog-masonry-secondary-meta-date tweak-blog-masonry-meta-position-top tweak-blog-masonry-read-more-style-hide tweak-blog-masonry-delimiter-space tweak-blog-masonry-image-placement-above tweak-blog-masonry-excerpt-show header-width-inset tweak-fixed-header-style-basic tweak-blog-side-by-side-width-inset tweak-blog-side-by-side-image-placement-left tweak-blog-side-by-side-image-aspect-ratio-11-square tweak-blog-side-by-side-primary-meta-categories tweak-blog-side-by-side-secondary-meta-date tweak-blog-side-by-side-meta-position-top tweak-blog-side-by-side-text-alignment-left tweak-blog-side-by-side-image-text-alignment-middle tweak-blog-side-by-side-read-more-style-show tweak-blog-side-by-side-delimiter-bullet tweak-blog-side-by-side-excerpt-show tweak-portfolio-grid-basic-width-full tweak-portfolio-grid-basic-height-small tweak-portfolio-grid-basic-image-aspect-ratio-11-square tweak-portfolio-grid-basic-text-alignment-left tweak-portfolio-grid-basic-hover-effect-fade hide-opentable-icons opentable-style-dark tweak-product-quick-view-button-style-floating tweak-product-quick-view-button-position-center tweak-product-quick-view-lightbox-excerpt-display-truncate tweak-product-quick-view-lightbox-show-arrows tweak-product-quick-view-lightbox-show-close-button tweak-product-quick-view-lightbox-controls-weight-light native-currency-code-czk collection-type-page collection-layout-default collection-693350f50f874e50e311ee3b homepage mobile-style-available sqs-seven-one seven-one-global-animations" tabindex="-1" data-animation-state="booted">
  <div id="siteWrapper" class="clearfix site-wrapper">
  
@@ -852,7 +1100,7 @@
  
 </div></div></div><div class="fe-block fe-block-cbe6cec1bd9b816294c6"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/3196.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/8830.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/block-animation-preview-manager.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/trigger-animation-runtime.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.button" data-sqsp-block="button" id="block-cbe6cec1bd9b816294c6"><div class="sqs-block-content" id="yui_3_17_2_1_1767986890382_87">
 <div class="sqs-block-button-container sqs-block-button-container--center sqs-stretched preFade fadeIn" data-animation-role="button" data-alignment="center" data-button-size="large" data-button-type="secondary" id="yui_3_17_2_1_1767986890382_86" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.157143s"> 
- <a href="mailto:ann.boenkova@gmail.com?.html" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" data-initialized="true">
+ <a href="mailto:ann.boenkova@gmail.com?" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" data-initialized="true">
  написати мені 
  </a>
  <style class="sf-hidden">#block-cbe6cec1bd9b816294c6{--sqs-block-content-flex:1}</style>
@@ -971,7 +1219,7 @@
  
  <div data-fluid-engine="true"><style class="sf-hidden">.fe-693350f50f874e50e311ee45{--grid-gutter:calc(var(--sqs-mobile-site-gutter,6vw) - 20.0px);--cell-max-width:calc((var(--sqs-site-max-width,1500px) - (20.0px*(8 - 1)))/8);display:grid;position:relative;grid-area:1/1/-1/-1;grid-template-rows:repeat(22,minmax(24px,auto));grid-template-columns:minmax(var(--grid-gutter),1fr) repeat(8,minmax(0,var(--cell-max-width))) minmax(var(--grid-gutter),1fr);row-gap:11.0px;column-gap:20.0px;overflow-x:clip}@media (min-width:768px){.fe-693350f50f874e50e311ee45{--grid-gutter:calc(var(--sqs-site-gutter,4vw) - 20.0px);--cell-max-width:calc((var(--sqs-site-max-width,1500px) - (20.0px*(24 - 1)))/24);--inset-padding:0vw;--row-height-scaling-factor:0.0215;--container-width:min(var(--sqs-site-max-width,1500px),calc(100vw - var(--sqs-site-gutter,4vw)*2 - var(--inset-padding)));grid-template-rows:repeat(13,minmax(calc(var(--container-width)*var(--row-height-scaling-factor)),auto));grid-template-columns:minmax(var(--grid-gutter),1fr) repeat(24,minmax(0,var(--cell-max-width))) minmax(var(--grid-gutter),1fr)}}.fe-block-80ced22bfb41f39e5933{grid-area:4/2/14/10;z-index:3}.fe-block-80ced22bfb41f39e5933 .sqs-block{justify-content:center}@media (min-width:768px){.fe-block-80ced22bfb41f39e5933{grid-area:5/6/13/14;z-index:3}.fe-block-80ced22bfb41f39e5933 .sqs-block{justify-content:center}}.fe-block-76941616e65d7f6ea19a{grid-area:1/2/5/10;z-index:1}.fe-block-76941616e65d7f6ea19a .sqs-block{justify-content:flex-start}@media (min-width:768px){.fe-block-76941616e65d7f6ea19a{grid-area:1/2/3/26;z-index:1}.fe-block-76941616e65d7f6ea19a .sqs-block{justify-content:flex-start}}.fe-block-6e672c0d005afbdcc64b{grid-area:14/2/23/10;z-index:3}.fe-block-6e672c0d005afbdcc64b .sqs-block{justify-content:center}@media (min-width:768px){.fe-block-6e672c0d005afbdcc64b{grid-area:5/15/13/23;z-index:3}.fe-block-6e672c0d005afbdcc64b .sqs-block{justify-content:center}}</style><div class="fluid-engine fe-693350f50f874e50e311ee45"><div class="fe-block fe-block-80ced22bfb41f39e5933" style="mix-blend-mode:normal"><div class="sqs-block html-block sqs-block-html sqs-background-enabled preFade fadeIn" data-blend-mode="NORMAL" data-block-type="2" data-border-radii="{&quot;topLeft&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:45.0},&quot;topRight&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:45.0},&quot;bottomLeft&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:45.0},&quot;bottomRight&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:45.0}}" data-sqsp-block="text" id="block-80ced22bfb41f39e5933" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.171429s"><div class="sqs-block-content">
 <div class="sqs-html-content" data-sqsp-text-block-content="">
- <h4 style="text-align:center;white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.185714s" class="preFade fadeIn">ХЕДЛАЙНИ</h4><p class="sqsrte-small preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.2s">підбірка хедлайнів для реклами продуктів з рослинного мʼяса <a href="https://eat-me-at.com/uk.html" target="_blank">EAT ME AT</a></p><p class="sqsrte-small preFade fadeIn" data-rte-preserve-empty="true" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.214286s"></p><p class="sqsrte-small preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.228571s"><a href="https://eat-me-at.com/uk.html" target="_blank"> </a></p><p class="preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.242857s"><a href="headline.html" target="_blank"><strong>View Project</strong></a></p>
+ <h4 style="text-align:center;white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.185714s" class="preFade fadeIn">ХЕДЛАЙНИ</h4><p class="sqsrte-small preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.2s">підбірка хедлайнів для реклами продуктів з рослинного мʼяса <a href="https://eat-me-at.com/uk" target="_blank">EAT ME AT</a></p><p class="sqsrte-small preFade fadeIn" data-rte-preserve-empty="true" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.214286s"></p><p class="sqsrte-small preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.228571s"><a href="https://eat-me-at.com/uk" target="_blank"> </a></p><p class="preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.242857s"><a href="headline.html" target="_blank"><strong>View Project</strong></a></p>
 </div>
  
  
@@ -985,7 +1233,7 @@
  
 </div></div></div><div class="fe-block fe-block-6e672c0d005afbdcc64b" style="mix-blend-mode:normal"><div class="sqs-block html-block sqs-block-html sqs-background-enabled preFade fadeIn" data-blend-mode="NORMAL" data-block-type="2" data-border-radii="{&quot;topLeft&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:45.0},&quot;topRight&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:45.0},&quot;bottomLeft&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:45.0},&quot;bottomRight&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:45.0}}" data-sqsp-block="text" id="block-6e672c0d005afbdcc64b" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.271429s"><div class="sqs-block-content">
 <div class="sqs-html-content" data-sqsp-text-block-content="">
- <h4 style="text-align:center;white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.285714s" class="preFade fadeIn">КАМПАНІЯ</h4><p class="sqsrte-small preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.3s">ідея, ролики, OOH, нестандарт для залучення нових драйверів в <a href="https://uklon.com.ua/driver-update.html" target="_blank">Uklon</a></p><p class="preFade fadeIn" data-rte-preserve-empty="true" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.314286s"></p><p class="preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.328571s"><a href="uber.html" target=""><strong>View</strong> <strong>Project</strong></a></p>
+ <h4 style="text-align:center;white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.285714s" class="preFade fadeIn">КАМПАНІЯ</h4><p class="sqsrte-small preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.3s">ідея, ролики, OOH, нестандарт для залучення нових драйверів в <a href="https://uklon.com.ua/driver/" target="_blank">Uklon</a></p><p class="preFade fadeIn" data-rte-preserve-empty="true" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.314286s"></p><p class="preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.328571s"><a href="uklon.html" target=""><strong>View</strong> <strong>Project</strong></a></p>
 </div>
  
  
@@ -1291,7 +1539,7 @@
             min-width: 70%;
             max-width: 300px;
           ">
-          <p data-rte-preserve-empty="true" style="white-space: pre-wrap; transition-timing-function: ease; transition-duration: 1.5s; transition-delay: 0.442857s;" class="preFade fadeIn">3 роки була журналістом в онлайн виданнях -  <a href="http://44.ua.html">44.ua</a>, swoon.com.ua. Також працювала як фріланс журналістка для promum.com.ua. <br><br>Я писала про культуру і суспільство. В <a href="http://karabas.live.html">karabas.live</a> була редакторкою розділу лайфстайл. Вела колонку про власні досвіди, писала статті, спеціалізувалась на інтервʼю і репортажах з культурних і андеграунд подій. За один з цих текстів отримала нагороду PRESSZVANIE.<br><br>Останні 4 роки я працюю як наративний дизайнер в геймдеві, в студії GSC Game World, де створюю квести для гри S.T.A.L.K.E.R.2 і її продовження. </p>
+          <p data-rte-preserve-empty="true" style="white-space: pre-wrap; transition-timing-function: ease; transition-duration: 1.5s; transition-delay: 0.442857s;" class="preFade fadeIn">3 роки була журналістом в онлайн виданнях -  <a href="http://44.ua">44.ua</a>, swoon.com.ua. Також працювала як фріланс журналістка для promum.com.ua. <br><br>Я писала про культуру і суспільство. В <a href="http://karabas.live">karabas.live</a> була редакторкою розділу лайфстайл. Вела колонку про власні досвіди, писала статті, спеціалізувалась на інтервʼю і репортажах з культурних і андеграунд подій. За один з цих текстів отримала нагороду PRESSZVANIE.<br><br>Останні 4 роки я працюю як наративний дизайнер в геймдеві, в студії GSC Game World, де створюю квести для гри S.T.A.L.K.E.R.2 і її продовження. </p>
         </div>
       </div>
 
@@ -1388,7 +1636,7 @@
  
 </div></div></div><div class="fe-block fe-block-308b0ff0f2e7c3331b75"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/3196.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/8830.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/block-animation-preview-manager.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/trigger-animation-runtime.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.button" data-sqsp-block="button" id="block-308b0ff0f2e7c3331b75"><div class="sqs-block-content preFade fadeIn" id="yui_3_17_2_1_1767986890382_94" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.485714s">
 <div class="sqs-block-button-container sqs-block-button-container--center preFade fadeIn" data-animation-role="button" data-alignment="center" data-button-size="large" data-button-type="secondary" id="yui_3_17_2_1_1767986890382_93" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.5s"> 
- <a href="https://t.me/annie_key11.html" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
+ <a href="https://t.me/annie_key11" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
  Telegram
  </a>
  <style class="sf-hidden">#block-308b0ff0f2e7c3331b75{--sqs-block-content-flex:0}</style>
@@ -1396,7 +1644,7 @@
  
 </div></div></div></div><div class="fe-block fe-block-430f4fc42e7590d19631"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/3196.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/8830.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/block-animation-preview-manager.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/trigger-animation-runtime.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.button" data-sqsp-block="button" id="block-430f4fc42e7590d19631"><div class="sqs-block-content preFade fadeIn" id="yui_3_17_2_1_1767986890382_101" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.514286s">
 <div class="sqs-block-button-container sqs-block-button-container--right preFade fadeIn" data-animation-role="button" data-alignment="right" data-button-size="large" data-button-type="secondary" id="yui_3_17_2_1_1767986890382_100" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.528571s"> 
- <a href="https://www.linkedin.com/in/anna-boienkova.html" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
+ <a href="https://www.linkedin.com/in/anna-boienkova" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
  linkedin
  </a>
  <style class="sf-hidden">#block-430f4fc42e7590d19631{--sqs-block-content-flex:0}</style>
@@ -1404,7 +1652,7 @@
  
 </div></div></div></div><div class="fe-block fe-block-c8f5816f612775b2cc93"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/3196.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/8830.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/block-animation-preview-manager.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/trigger-animation-runtime.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.button" data-sqsp-block="button" id="block-c8f5816f612775b2cc93"><div class="sqs-block-content preFade fadeIn" id="yui_3_17_2_1_1767986890382_108" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.542857s">
 <div class="sqs-block-button-container sqs-block-button-container--right preFade fadeIn" data-animation-role="button" data-alignment="right" data-button-size="large" data-button-type="secondary" id="yui_3_17_2_1_1767986890382_107" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.557143s"> 
- <a href="mailto:ann.boenkova@gmail.com?.html" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
+ <a href="mailto:ann.boenkova@gmail.com?" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
  mail
  </a>
  <style class="sf-hidden">#block-c8f5816f612775b2cc93{--sqs-block-content-flex:0}</style>

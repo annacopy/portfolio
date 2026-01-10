@@ -5,9 +5,9 @@
 --><head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>headline — Анна Петрович</title>
+<title>Headline</title>
 <meta http-equiv="Accept-CH" content="Sec-CH-UA-Platform-Version, Sec-CH-UA-Model">
-<link rel="canonical" href="https://anna-key.squarespace.com/headline">
+
 <meta property="og:site_name" content="Анна Петрович">
 <meta property="og:title" content="headline — Анна Петрович">
 <meta property="og:url" content="https://anna-key.squarespace.com/headline">
@@ -73,7 +73,255 @@
         scroll-margin-top: 80px; 
       }
     </style>
-    </head>
+    
+    <style>
+      /* Fade-in Animations */
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      /* Smooth Scrolling */
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      /* Accordion Fixes */
+      .list-item-content__description {
+        display: none !important; height: auto !important; opacity: 1 !important;
+      }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Reveal on scroll
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        // Accordion toggle
+        document.body.addEventListener('click', function(e) {
+            const trigger = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trigger && item) {
+                e.preventDefault(); e.stopPropagation();
+                item.classList.toggle('is-open');
+            }
+        }, true);
+    });
+    </script>
+    <style>
+      /* Fade-in Animations */
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      /* Smooth Scrolling */
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      /* Accordion Fixes */
+      .list-item-content__description {
+        display: none !important; height: auto !important; opacity: 1 !important;
+      }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Reveal on scroll
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        // Accordion toggle
+        document.body.addEventListener('click', function(e) {
+            const trigger = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trigger && item) {
+                e.preventDefault(); e.stopPropagation();
+                item.classList.toggle('is-open');
+            }
+        }, true);
+    });
+    </script>
+    <style>
+      /* Fade-in Animations */
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      /* Smooth Scrolling */
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      /* Accordion Fixes */
+      .list-item-content__description {
+        display: none !important; height: auto !important; opacity: 1 !important;
+      }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Reveal on scroll
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        // Accordion toggle
+        document.body.addEventListener('click', function(e) {
+            const trigger = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trigger && item) {
+                e.preventDefault(); e.stopPropagation();
+                item.classList.toggle('is-open');
+            }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Fade-in Animation Observer
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        // Accordion Toggle
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script>
+    <style>
+      html { scroll-behavior: smooth !important; }
+      [id] { scroll-margin-top: 100px !important; }
+      .sqs-block, .list-item, .section-background, [data-animation-role] {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      }
+      .list-item-content__description { display: none !important; height: auto !important; opacity: 1 !important; }
+      .list-item.is-open .list-item-content__description { display: block !important; }
+      .list-item-content__description a { color: inherit !important; text-decoration: none !important; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const reveal = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) { 
+                e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; 
+            }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.sqs-block, .list-item, .section-background, [data-animation-role]').forEach(el => reveal.observe(el));
+
+        document.body.addEventListener('click', function(e) {
+            const trg = e.target.closest('.list-item-content__title, .list-item-content__button, .list-item-content__title-wrapper');
+            const item = e.target.closest('.list-item');
+            if (trg && item) { e.preventDefault(); item.classList.toggle('is-open'); }
+        }, true);
+    });
+    </script></head>
  <body id="collection-693350f60f874e50e311ee7a" class="form-use-theme-colors form-field-style-solid form-field-shape-pill form-field-border-none form-field-checkbox-type-icon form-field-checkbox-fill-solid form-field-checkbox-color-normal form-field-checkbox-shape-pill form-field-checkbox-layout-stack form-field-radio-type-icon form-field-radio-fill-solid form-field-radio-color-normal form-field-radio-shape-pill form-field-radio-layout-stack form-field-survey-fill-solid form-field-survey-color-normal form-field-survey-shape-pill form-field-hover-focus-outline form-submit-button-style-label tweak-portfolio-grid-overlay-width-full tweak-portfolio-grid-overlay-height-large tweak-portfolio-grid-overlay-image-aspect-ratio-11-square tweak-portfolio-grid-overlay-text-placement-center tweak-portfolio-grid-overlay-show-text-after-hover image-block-poster-text-alignment-center image-block-card-content-position-center image-block-card-text-alignment-left image-block-overlap-content-position-center image-block-overlap-text-alignment-left image-block-collage-content-position-center image-block-collage-text-alignment-center image-block-stack-text-alignment-left tweak-blog-single-column-width-inset tweak-blog-single-column-text-alignment-center tweak-blog-single-column-image-placement-above tweak-blog-single-column-delimiter-bullet tweak-blog-single-column-read-more-style-show tweak-blog-single-column-primary-meta-categories tweak-blog-single-column-secondary-meta-date tweak-blog-single-column-meta-position-top tweak-blog-single-column-content-full-post tweak-blog-item-width-narrow tweak-blog-item-text-alignment-left tweak-blog-item-meta-position-above-title tweak-blog-item-show-date tweak-blog-item-delimiter-bullet primary-button-style-outline primary-button-shape-pill secondary-button-style-solid secondary-button-shape-pill tertiary-button-style-outline tertiary-button-shape-pill tweak-events-stacked-width-inset tweak-events-stacked-height-medium tweak-events-stacked-show-past-events tweak-events-stacked-show-thumbnails tweak-events-stacked-thumbnail-size-11-square tweak-events-stacked-date-style-with-text tweak-events-stacked-show-time tweak-events-stacked-show-location tweak-events-stacked-ical-gcal-links tweak-events-stacked-show-excerpt tweak-blog-basic-grid-width-full tweak-blog-basic-grid-image-aspect-ratio-32-standard tweak-blog-basic-grid-text-alignment-left tweak-blog-basic-grid-delimiter-bullet tweak-blog-basic-grid-image-placement-above tweak-blog-basic-grid-read-more-style-show tweak-blog-basic-grid-primary-meta-categories tweak-blog-basic-grid-secondary-meta-date tweak-blog-basic-grid-excerpt-show header-overlay-alignment-left tweak-portfolio-index-background-link-format-stacked tweak-portfolio-index-background-width-full tweak-portfolio-index-background-height-large tweak-portfolio-index-background-vertical-alignment-middle tweak-portfolio-index-background-horizontal-alignment-center tweak-portfolio-index-background-delimiter-none tweak-portfolio-index-background-animation-type-fade tweak-portfolio-index-background-animation-duration-medium tweak-portfolio-hover-follow-layout-inline tweak-portfolio-hover-follow-delimiter-bullet tweak-portfolio-hover-follow-animation-type-fade tweak-portfolio-hover-follow-animation-duration-fast tweak-portfolio-hover-static-layout-inline tweak-portfolio-hover-static-front tweak-portfolio-hover-static-delimiter-hyphen tweak-portfolio-hover-static-animation-type-fade tweak-portfolio-hover-static-animation-duration-fast tweak-blog-alternating-side-by-side-width-full tweak-blog-alternating-side-by-side-image-aspect-ratio-11-square tweak-blog-alternating-side-by-side-text-alignment-left tweak-blog-alternating-side-by-side-read-more-style-hide tweak-blog-alternating-side-by-side-image-text-alignment-middle tweak-blog-alternating-side-by-side-delimiter-bullet tweak-blog-alternating-side-by-side-meta-position-top tweak-blog-alternating-side-by-side-primary-meta-categories tweak-blog-alternating-side-by-side-secondary-meta-date tweak-blog-alternating-side-by-side-excerpt-show tweak-global-animations-enabled tweak-global-animations-complexity-level-detailed tweak-global-animations-animation-style-fade tweak-global-animations-animation-type-fade tweak-global-animations-animation-curve-ease tweak-blog-masonry-width-inset tweak-blog-masonry-text-alignment-center tweak-blog-masonry-primary-meta-categories tweak-blog-masonry-secondary-meta-date tweak-blog-masonry-meta-position-top tweak-blog-masonry-read-more-style-hide tweak-blog-masonry-delimiter-space tweak-blog-masonry-image-placement-above tweak-blog-masonry-excerpt-show header-width-inset tweak-fixed-header-style-basic tweak-blog-side-by-side-width-inset tweak-blog-side-by-side-image-placement-left tweak-blog-side-by-side-image-aspect-ratio-11-square tweak-blog-side-by-side-primary-meta-categories tweak-blog-side-by-side-secondary-meta-date tweak-blog-side-by-side-meta-position-top tweak-blog-side-by-side-text-alignment-left tweak-blog-side-by-side-image-text-alignment-middle tweak-blog-side-by-side-read-more-style-show tweak-blog-side-by-side-delimiter-bullet tweak-blog-side-by-side-excerpt-show tweak-portfolio-grid-basic-width-full tweak-portfolio-grid-basic-height-small tweak-portfolio-grid-basic-image-aspect-ratio-11-square tweak-portfolio-grid-basic-text-alignment-left tweak-portfolio-grid-basic-hover-effect-fade hide-opentable-icons opentable-style-dark tweak-product-quick-view-button-style-floating tweak-product-quick-view-button-position-center tweak-product-quick-view-lightbox-excerpt-display-truncate tweak-product-quick-view-lightbox-show-arrows tweak-product-quick-view-lightbox-show-close-button tweak-product-quick-view-lightbox-controls-weight-light native-currency-code-czk collection-type-page collection-layout-default collection-693350f60f874e50e311ee7a mobile-style-available sqs-seven-one seven-one-global-animations" tabindex="-1" data-animation-state="booted">
  <div id="siteWrapper" class="clearfix site-wrapper">
  
@@ -355,7 +603,7 @@
  <div class="header-title preFade fadeIn" data-animation-role="header-element" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0s">
  
  <div class="header-title-text">
- <a id="site-title" href="index.html" data-animation-role="header-element" class="preFade fadeIn" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.0206897s">Анна Петрович</a>
+ <a id="site-title" href="./index.html" data-animation-role="header-element" class="preFade fadeIn" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.0206897s">Анна Петрович</a>
  </div>
  
  
@@ -403,7 +651,7 @@
  </div>
  
  <div class="header-actions-action header-actions-action--cta preFade fadeIn" data-animation-role="header-element" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.0413793s">
- <a class="btn btn--border theme-btn--primary-inverse sqs-button-element--secondary" href="index.html#block-76941616e65d7f6ea19a">
+ <a class="btn btn--border theme-btn--primary-inverse sqs-button-element--secondary" href="./index.html#block-76941616e65d7f6ea19a">
  останні роботи
  </a>
  </div>
@@ -628,7 +876,7 @@
  
  
  <div class="header-menu-cta">
- <a class="theme-btn--primary btn sqs-button-element--secondary" href="index.html#block-76941616e65d7f6ea19a">
+ <a class="theme-btn--primary btn sqs-button-element--secondary" href="./index.html#block-76941616e65d7f6ea19a">
  останні роботи
  </a>
  </div>
@@ -742,7 +990,7 @@
  
 </div></div></div><div class="fe-block fe-block-0029c3987ef5a90fbeff" style="mix-blend-mode:normal"><div class="sqs-block html-block sqs-block-html" data-blend-mode="NORMAL" data-block-type="2" data-border-radii="{&quot;topLeft&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:0.0},&quot;topRight&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:0.0},&quot;bottomLeft&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:0.0},&quot;bottomRight&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;value&quot;:0.0}}" data-sqsp-block="text" id="block-0029c3987ef5a90fbeff"><div class="sqs-block-content">
 <div class="sqs-html-content" data-sqsp-text-block-content="">
- <p class="sqsrte-large preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.186207s">для продуктів з фаршу рослинного походження <a href="https://eat-me-at.com/uk.html" target="_blank">EAT ME AT</a></p>
+ <p class="sqsrte-large preFade fadeIn" style="white-space:pre-wrap;transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.186207s">для продуктів з фаршу рослинного походження <a href="https://eat-me-at.com/uk" target="_blank">EAT ME AT</a></p>
 </div>
  
  
@@ -1158,7 +1406,7 @@
  
 </div></div></div><div class="fe-block fe-block-308b0ff0f2e7c3331b75"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/3196.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/8830.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/block-animation-preview-manager.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/trigger-animation-runtime.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.button" data-sqsp-block="button" id="block-308b0ff0f2e7c3331b75"><div class="sqs-block-content preFade fadeIn" id="yui_3_17_2_1_1767986910940_175" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.434483s">
 <div class="sqs-block-button-container sqs-block-button-container--center preFade fadeIn" data-animation-role="button" data-alignment="center" data-button-size="large" data-button-type="secondary" id="yui_3_17_2_1_1767986910940_174" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.455172s"> 
- <a href="https://t.me/annie_key11.html" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
+ <a href="https://t.me/annie_key11" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
  Telegram
  </a>
  <style class="sf-hidden">#block-308b0ff0f2e7c3331b75{--sqs-block-content-flex:0}</style>
@@ -1166,7 +1414,7 @@
  
 </div></div></div></div><div class="fe-block fe-block-430f4fc42e7590d19631"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/3196.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/8830.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/block-animation-preview-manager.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/trigger-animation-runtime.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.button" data-sqsp-block="button" id="block-430f4fc42e7590d19631"><div class="sqs-block-content preFade fadeIn" id="yui_3_17_2_1_1767986910940_182" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.475862s">
 <div class="sqs-block-button-container sqs-block-button-container--right preFade fadeIn" data-animation-role="button" data-alignment="right" data-button-size="large" data-button-type="secondary" id="yui_3_17_2_1_1767986910940_181" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.496552s"> 
- <a href="https://www.linkedin.com/in/anna-boienkova.html" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
+ <a href="https://www.linkedin.com/in/anna-boienkova" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
  linkedin
  </a>
  <style class="sf-hidden">#block-430f4fc42e7590d19631{--sqs-block-content-flex:0}</style>
@@ -1174,7 +1422,7 @@
  
 </div></div></div></div><div class="fe-block fe-block-c8f5816f612775b2cc93"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-button button-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/3196.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/8830.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/block-animation-preview-manager.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/trigger-animation-runtime.js&quot;,&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.button/6233821d-4f45-4f66-bc53-1a439c30cd29_242/website.components.button.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.button" data-sqsp-block="button" id="block-c8f5816f612775b2cc93"><div class="sqs-block-content preFade fadeIn" id="yui_3_17_2_1_1767986910940_189" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.517241s">
 <div class="sqs-block-button-container sqs-block-button-container--right preFade fadeIn" data-animation-role="button" data-alignment="right" data-button-size="large" data-button-type="secondary" id="yui_3_17_2_1_1767986910940_188" style="transition-timing-function:ease;transition-duration:1.5s;transition-delay:0.537931s"> 
- <a href="mailto:ann.boenkova@gmail.com?.html" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
+ <a href="mailto:ann.boenkova@gmail.com?" class="sqs-block-button-element--large sqs-button-element--secondary sqs-block-button-element" data-sqsp-button="" target="_blank" data-initialized="true">
  mail
  </a>
  <style class="sf-hidden">#block-c8f5816f612775b2cc93{--sqs-block-content-flex:0}</style>
