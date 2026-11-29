@@ -145,6 +145,10 @@ button {
   flex-shrink: 0;
 }
 
+.section[id] {
+  scroll-margin-top: 88px;
+}
+
 /* 02 — Hero Section */
 .section-hero {
   background: var(--cream);
@@ -1474,6 +1478,10 @@ button {
     --edge-pad: 20px;
     --slide-w: calc(100vw - 40px);
     --slide-gap: 16px;
+  }
+
+  .section[id] {
+    scroll-margin-top: 76px;
   }
 
   .header-inner {

@@ -558,4 +558,16 @@ videoModal.addEventListener("click", (e) => {
   }
 });
 
+// Scroll to exact top (y=0) when clicking header brand link
+const headerBrandLink = document.querySelector(".header-brand");
+if (headerBrandLink) {
+  headerBrandLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  });
+}
+
 renderCarousel();
