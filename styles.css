@@ -19,6 +19,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
 html {
@@ -43,7 +44,8 @@ img {
 
 a,
 button {
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  touch-action: manipulation;
 }
 
 a {
@@ -54,6 +56,8 @@ a {
 button {
   font-family: inherit;
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .container {
@@ -421,9 +425,11 @@ button {
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
-.accordion-item:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 7px 7px 0 var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .accordion-item:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
 }
 
 .accordion-trigger {
@@ -438,6 +444,20 @@ button {
   gap: 22px;
   text-align: left;
   color: var(--ink);
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.accordion-trigger:active,
+.accordion-trigger:focus {
+  background: transparent;
+  outline: none;
+}
+
+.accordion-trigger:focus-visible {
+  outline: 2px solid var(--ink-role);
+  outline-offset: -4px;
 }
 
 .row-emoji-box {
