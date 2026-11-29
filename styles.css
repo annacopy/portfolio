@@ -41,6 +41,11 @@ img {
   max-width: 100%;
 }
 
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -425,6 +430,7 @@ button {
   width: 100%;
   background: transparent;
   border: 0;
+  border-radius: inherit;
   padding: 20px 26px;
   display: grid;
   grid-template-columns: 54px minmax(0, 1fr) 46px;
