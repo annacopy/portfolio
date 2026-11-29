@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Анна Петрович · Junior+ Creative Copywriter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1f1f26;
+      --ink-body: #20222e;
+      --ink-sub: #383845;
+      --ink-role: #485496;
+      --cream: #faf6f0;
+      --card: #fffdf9;
+      --yellow: #f6e39c;
+      --blue: #d8e1fb;
+      --green: #d9ecc6;
+      --green-btn: #c7e5a8;
+      --pink: #f2a7c3;
+      --periwinkle: #6c7fd8;
+      --font-main: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen preview wrapper */
+    body {
+      background: #e9ecf5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      gap: 16px;
+    }
+
+    .screen-toolbar {
+      width: 210mm;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .toolbar-btn-pink {
+      background: var(--pink);
+    }
+
+    .toolbar-btn-yellow {
+      background: var(--yellow);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* A4 Sheet */
+    .cv-page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(31, 31, 38, 0.16);
+      position: relative;
+    }
+
+    /* Top Yellow Signature Bar (matches portfolio sticky header) */
+    .cv-topbar {
+      height: 10mm;
+      flex: 0 0 10mm;
+      background: var(--yellow);
+      border-bottom: 2.2px solid var(--ink);
+      padding: 0 7.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--ink-role);
+    }
+
+    .topbar-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 7.8pt;
+      font-weight: 700;
+    }
+
+    /* Two-column A4 body */
+    .cv-body {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: 73mm 137mm;
+      min-height: 0;
+    }
+
+    /* LEFT SIDEBAR — Portfolio Blue */
+    .cv-sidebar {
+      background: var(--blue);
+      border-right: 2.2px solid var(--ink);
+      padding: 6.5mm 6mm 5.8mm 7mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3.4mm;
+    }
+
+    /* Mini Instax Portrait Card */
+    .portrait-card {
+      background: var(--card);
+      border: 2.2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 5.5px;
+      width: 46mm;
+      margin: 0 auto;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1.02;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1.5px solid var(--ink);
+      background: #e6e3dd;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+      display: block;
+    }
+
+    .portrait-caption {
+      margin-top: 5px;
+      text-align: center;
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-sub);
+      text-transform: uppercase;
+    }
+
+    /* Sidebar Section Headers */
+    .side-section {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+    }
+
+    .side-heading-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 1.7mm;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .side-heading-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      background: var(--yellow);
+      border: 1.6px solid var(--ink);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 8.4pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .side-heading-badge.badge-pink {
+      background: var(--pink);
+    }
+
+    .side-heading-badge.badge-green {
+      background: var(--green);
+    }
+
+    .side-heading-badge.badge-white {
+      background: var(--card);
+    }
+
+    .skills-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.55mm;
+    }
+
+    .skills-list li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 8.3pt;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .skills-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    /* Portfolio Link Mini Card */
+    .portfolio-callout {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .portfolio-callout-title {
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--ink-sub);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .portfolio-callout-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      background: var(--pink);
+      border: 1.6px solid var(--ink);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Languages */
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .lang-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background: var(--card);
+      border: 1.6px solid var(--ink);
+      border-radius: 8px;
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lang-chip span {
+      font-weight: 500;
+      color: var(--ink-sub);
+      margin-left: 3px;
+    }
+
+    /* Courses & Education */
+    .edu-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2mm;
+    }
+
+    .edu-year {
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--ink-role);
+      letter-spacing: 0.03em;
+    }
+
+    .edu-items {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2mm;
+    }
+
+    .edu-items li {
+      position: relative;
+      padding-left: 10px;
+      font-size: 8.2pt;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .edu-items li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .edu-school {
+      color: var(--ink-sub);
+      font-weight: 700;
+    }
+
+    /* Sidebar bottom highlights card */
+    .facts-card {
+      margin-top: auto;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+    }
+
+    .facts-title {
+      font-size: 7.6pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .facts-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .facts-list li {
+      font-size: 7.9pt;
+      font-weight: 500;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .facts-list strong {
+      font-weight: 700;
+    }
+
+    /* RIGHT MAIN COLUMN — Warm Cream */
+    .cv-main {
+      background: var(--cream);
+      padding: 6.5mm 8mm 5.8mm 8mm;
+      display: flex;
+      flex-direction: column;
+      gap: 4.2mm;
+    }
+
+    /* Name & Role Header */
+    .main-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2.6mm;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 25.5pt;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .role-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3.5px 10px;
+      background: var(--pink);
+      border: 1.8px solid var(--ink);
+      border-radius: 9px;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Contact strip (like reference CV) */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 11px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--ink-sub);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .contact-item:hover {
+      text-decoration: underline;
+    }
+
+    .contact-icon {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      color: var(--ink-role);
+    }
+
+    /* Bio Card (signature Hero Bio Card style) */
+    .bio-box {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 13px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 9px 12px;
+      font-size: 8.75pt;
+      font-weight: 500;
+      line-height: 1.44;
+      color: var(--ink-body);
+    }
+
+    .bio-box p {
+      margin: 0;
+    }
+
+    /* Brands Mini Strip */
+    .brands-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brands-label {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-right: 3px;
+      white-space: nowrap;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 22px;
+      padding: 0 9px;
+      border: 1.8px solid var(--ink);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-weight: 800;
+      font-size: 8pt;
+      line-height: 1;
+    }
+
+    .brand-kyivstar {
+      background: #0095e8;
+      color: #ffffff;
+    }
+
+    .brand-kyivstar img {
+      height: 12.5px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-metro {
+      background: #003b7a;
+      color: #ffdc00;
+      font-family: "Montserrat", "Helvetica Neue", sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-megogo {
+      background: #1bd1a5;
+      color: #111317;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-khartiia {
+      background: #232724;
+      color: #faf6f0;
+      gap: 4px;
+    }
+
+    .brand-khartiia img {
+      height: 11px;
+      width: auto;
+      display: block;
+    }
+
+    /* Experience Section */
+    .exp-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3.6mm;
+      flex: 1 1 auto;
+    }
+
+    .exp-section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 1.7mm;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .exp-title-marker {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px 10px;
+      background: var(--yellow);
+      border: 1.6px solid var(--ink);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .exp-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4mm;
+    }
+
+    .exp-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exp-emoji {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.8px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .emoji-pink { background: var(--pink); }
+    .emoji-green { background: var(--green); }
+    .emoji-blue { background: var(--blue); }
+
+    .exp-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .exp-role {
+      margin: 0;
+      font-size: 10pt;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .exp-meta {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--ink-role);
+      line-height: 1.2;
+    }
+
+    .exp-meta .exp-dates {
+      font-weight: 500;
+      color: var(--ink-sub);
+    }
+
+    .exp-summary {
+      margin: 0.4mm 0 0;
+      font-size: 8.45pt;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--ink-body);
+    }
+
+    .exp-subhead {
+      margin: 0.5mm 0 0;
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .exp-bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25mm;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 8.3pt;
+      font-weight: 500;
+      line-height: 1.36;
+      color: var(--ink-body);
+    }
+
+    .exp-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5.5px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .exp-bullets strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Footer Green-Flag Banner */
+    .cv-footer-note {
+      margin-top: auto;
+      background: var(--green);
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 6.5px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 8.3pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cv-footer-note a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        display: block;
+      }
+
+      .screen-toolbar {
+        display: none !important;
+      }
+
+      .cv-page {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar">
+    <a href="./index.html" class="toolbar-btn">← Назад до портфоліо</a>
+    <div class="toolbar-actions">
+      <a href="./assets/Anna_Petrovych_CV.pdf" download="CV_Анна_Петрович.pdf" class="toolbar-btn toolbar-btn-yellow">Завантажити PDF ↓</a>
+      <button type="button" class="toolbar-btn toolbar-btn-pink" onclick="window.print()">Друкувати / Зберегти PDF</button>
+    </div>
+  </div>
+
+  <article class="cv-page" aria-label="Резюме — Анна Петрович">
+    <!-- Top Signature Yellow Bar -->
+    <header class="cv-topbar">
+      <div class="topbar-left">
+        <span aria-hidden="true">👩🏻‍💻</span>
+        <span>Анна Петрович&nbsp;&nbsp;·&nbsp;&nbsp;Creative Copywriter</span>
+      </div>
+      <div class="topbar-right">
+        <span>Київ &amp; Прага</span>
+        <span class="topbar-pill">CV · 2026</span>
+      </div>
+    </header>
+
+    <div class="cv-body">
+      <!-- LEFT SIDEBAR (#D8E1FB Portfolio Blue) -->
+      <aside class="cv-sidebar">
+        <figure class="portrait-card">
+          <div class="portrait-frame">
+            <img src="./assets/anna-portrait-clean.png" alt="Анна Петрович" />
+          </div>
+        </figure>
+
+        <!-- Skills -->
+        <section class="side-section">
+          <div class="side-heading-wrap">
+            <span class="side-heading-badge">Навички</span>
+          </div>
+          <ul class="skills-list">
+            <li>Креативні платформи та рекламні кампанії</li>
+            <li>Сценарії відео-, ТБ- та радіороликів</li>
+            <li>Неймінг, слогани та копі для ківіжуалів</li>
+            <li>Сторіборди, войсовери й презентації клієнтам</li>
+            <li>Комунікаційні гайди, мерч, тутори та комікси</li>
+            <li>Нагляд за зйомками, продакшном і монтажем</li>
+            <li>Наративний дизайн, квести та діалоги</li>
+            <li>Журналістика, інтервʼю та сторітелінг</li>
+          </ul>
+          <div class="portfolio-callout">
+            <div class="portfolio-callout-title">
+              <span aria-hidden="true">👀</span>
+              <span>Усі відеокейси та ролі в проєктах:</span>
+            </div>
+            <a class="portfolio-callout-link" href="https://annacopy.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Відкрити портфоліо →</a>
+          </div>
+        </section>
+
+        <!-- Languages -->
+        <section class="side-section">
+          <div class="side-heading-wrap">
+            <span class="side-heading-badge badge-pink">Мови</span>
+          </div>
+          <div class="lang-row">
+            <span class="lang-chip">Українська <span>· рідна</span></span>
+            <span class="lang-chip">Англійська <span>· B2</span></span>
+          </div>
+        </section>
+
+        <!-- Courses -->
+        <section class="side-section">
+          <div class="side-heading-wrap">
+            <span class="side-heading-badge badge-green">Курси</span>
+          </div>
+          <div class="edu-group">
+            <div class="edu-year">2025</div>
+            <ul class="edu-items">
+              <li>Creative Advertising <span class="edu-school">(KAMA)</span></li>
+              <li>«Вид: креативник, тип: копірайтер» <span class="edu-school">(Ninja School)</span></li>
+            </ul>
+          </div>
+          <div class="edu-group">
+            <div class="edu-year">2017</div>
+            <ul class="edu-items">
+              <li>Курс письменницької майстерності, копірайтингу та сторітелінгу «Риба»</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section class="side-section">
+          <div class="side-heading-wrap">
+            <span class="side-heading-badge badge-white">Освіта</span>
+          </div>
+          <div class="edu-group">
+            <div class="edu-year">2015</div>
+            <ul class="edu-items">
+              <li>Бакалавр журналістики<br /><span class="edu-school">КНУ ім. Тараса Шевченка</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Quick Facts Card -->
+        <div class="facts-card">
+          <div class="facts-title">★ Коротко про мене</div>
+          <ul class="facts-list">
+            <li>🏆 Лауреатка премії <strong>PRESSZVANIE</strong></li>
+            <li>🎮 Авторка квестів у <strong>S.T.A.L.K.E.R. 2</strong></li>
+            <li>🌍 Живу на дві країни: <strong>Київ ↔ Прага</strong></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN COLUMN (#FAF6F0 Warm Cream) -->
+      <main class="cv-main">
+        <div class="main-header">
+          <div class="name-row">
+            <h1 class="cv-name">Анна Петрович</h1>
+          </div>
+
+          <div class="role-row">
+            <span class="role-pill">Junior+ Creative Copywriter</span>
+            <div class="contact-bar">
+              <a class="contact-item" href="mailto:ann.boenkova@gmail.com">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>ann.boenkova@gmail.com</span>
+              </a>
+
+              <a class="contact-item" href="https://t.me/annie_key11" target="_blank" rel="noopener noreferrer">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"></path>
+                  <path d="M22 2 11 13"></path>
+                </svg>
+                <span>@annie_key11</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bio-box">
+          <p>Завдяки журналістиці я навчилася знаходити справжні історії. Завдяки квест-дизайну ігор — створювати досвід, у який хочеться зануритися. Тепер я поєдную ці навички, придумуючи рекламу, яка привертає увагу, працює з культурними кодами та спонукає до дії.</p>
+        </div>
+
+        <div class="brands-strip">
+          <span class="brands-label">Мені довіряли:</span>
+          <span class="brand-mini brand-kyivstar"><img src="./assets/kyivstar-ua.svg" alt="КИЇВСТАР" /></span>
+          <span class="brand-mini brand-metro">METRO</span>
+          <span class="brand-mini brand-megogo">MEGOGO</span>
+          <span class="brand-mini brand-khartiia"><img src="./assets/khartiia.svg" alt="ХАРТІЯ" /></span>
+        </div>
+
+        <!-- Experience -->
+        <section class="exp-section">
+          <div class="exp-section-title">
+            <span class="exp-title-marker">Досвід роботи</span>
+          </div>
+
+          <!-- Role 1: IAMIDEA -->
+          <div class="exp-item">
+            <div class="exp-head">
+              <span class="exp-emoji emoji-pink" aria-hidden="true">🎬</span>
+              <div class="exp-head-text">
+                <h2 class="exp-role">Junior Creative Copywriter</h2>
+                <div class="exp-meta">IAMIDEA Creative Agency <span class="exp-dates">| січень — листопад 2026</span></div>
+              </div>
+            </div>
+            <p class="exp-summary">Розробка креативних платформ, рекламних кампаній, сценаріїв промо- та іміджевих роликів, комунікаційних гайдів, неймів, слоганів і копі для великих національних брендів.</p>
+            <div class="exp-subhead">Ключові проєкти та досягнення:</div>
+            <ul class="exp-bullets">
+              <li><strong>Хартія, полк «Лава» (рекрутингова кампанія):</strong> розробила ідею та адаптувала до 3 роликів, написала войсовери, сторіборди, копі для КВ, підібрала екзекʼюшени й музику, презентувала клієнту та контролювала монтаж;</li>
+              <li><strong>Kyivstar — тариф «ВСЕ РАЗОМ»:</strong> авторка ідеї та сценарію ролика (реалізована вже через місяць після стажування), копі для КВ, сторіборд, супровід зйомок і монтажу;</li>
+              <li><strong>MEGOGO Books — платформа «Уяви»:</strong> розробила копі для серії з 4 роликів і ківіжуалів, сторіборди, пропозиції акторів, презентацію клієнту та контроль продакшну;</li>
+              <li><strong>Kyivstar + Starlink (Light Data &amp; Direct to Cell):</strong> співавторка концепції, копі для відео й радіо, сторіборди, контроль зйомок і правок при монтажі;</li>
+              <li>створювала комунікаційні гайди, копі для мерчу, туторів і коміксів (зокрема для <strong>METRO</strong>).</li>
+            </ul>
+          </div>
+
+          <!-- Role 2: GSC Game World -->
+          <div class="exp-item">
+            <div class="exp-head">
+              <span class="exp-emoji emoji-green" aria-hidden="true">🎮</span>
+              <div class="exp-head-text">
+                <h2 class="exp-role">Middle Narrative Designer · S.T.A.L.K.E.R. 2</h2>
+                <div class="exp-meta">GSC Game World <span class="exp-dates">| 2021 — 2025</span></div>
+              </div>
+            </div>
+            <p class="exp-summary">Проєктування інтерактивного ігрового досвіду, сюжетних розгалужень, характерів персонажів і живих діалогів у AAA-проєкті світового рівня.</p>
+            <div class="exp-subhead">Досягнення:</div>
+            <ul class="exp-bullets">
+              <li>створила більшість коротких квестів у перших регіонах <strong>S.T.A.L.K.E.R. 2: Heart of Chornobyl</strong>;</li>
+              <li>відповідала за цілісність історій, мотивацію гравця та емоційне залучення на етапі знайомства зі світом гри.</li>
+            </ul>
+          </div>
+
+          <!-- Role 3: Journalism -->
+          <div class="exp-item">
+            <div class="exp-head">
+              <span class="exp-emoji emoji-blue" aria-hidden="true">📚</span>
+              <div class="exp-head-text">
+                <h2 class="exp-role">Штатна та позаштатна журналістка</h2>
+                <div class="exp-meta">Karabas Live, PLATFOR.MA, MC Today та інші медіа <span class="exp-dates">| 2016 — 2019</span></div>
+              </div>
+            </div>
+            <p class="exp-summary">Репортажі, інтервʼю, культурні та бізнес-матеріали для провідних українських онлайн-видань.</p>
+            <div class="exp-subhead">Досягнення:</div>
+            <ul class="exp-bullets">
+              <li>лауреатка професійної журналістської премії <strong>PRESSZVANIE</strong>;</li>
+              <li>розвинула вміння знаходити справжні людські інсайти, структурувати складні теми та влучно писати у стислі дедлайни.</li>
+            </ul>
+          </div>
+        </section>
+
+        <footer class="cv-footer-note">
+          <span>✨ Відчуваєте, що я green flag? Пишіть!</span>
+          <a href="https://t.me/annie_key11" target="_blank" rel="noopener noreferrer">t.me/annie_key11</a>
+        </footer>
+      </main>
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,558 @@
+const CASES = [
+  {
+    id: "01",
+    tabLabel: "Хартія «Лава»",
+    meta: "ХАРТІЯ  //  ПОЛК «ЛАВА»",
+    title: "Рекламна кампанія для рекрутингу",
+    cardBg: "#232724",
+    metaColor: "#c9c6b8",
+    titleColor: "#faf6f0",
+    thumbnail: "./assets/case-01.png",
+    videos: [
+      {
+        id: "JWRQS2YrlO8",
+        title: "Прямі рейси прямо в ціль",
+        url: "https://youtu.be/JWRQS2YrlO8"
+      },
+      {
+        id: "CmWZDaSGtQk",
+        title: "Даруємо враження, фіксуємо ураження",
+        url: "https://youtu.be/CmWZDaSGtQk"
+      },
+      {
+        id: "34QpG3BYgx4",
+        title: "Доставка підтримки прямо в руки",
+        url: "https://youtu.be/34QpG3BYgx4"
+      }
+    ],
+    role: "Розробила креативну ідею і адаптувала до трьох роликів, написала войсовери, створила сторіборди, підібрала екзекʼюшени і музику, створила копі для кв, презентувала ідею клієнту, контролювала монтаж.",
+    bento: [
+      {
+        heading: "Проблема",
+        body: "В підрозділі безпілотних систем найбруднішу роботу виконують машини, якими бійці керують дистанційно. А операторів для них бракує: про полк ще не знають всі, кому цікаво працювати з новітніми технологіями і хто хоче працювати «віддалено»."
+      },
+      {
+        heading: "Ідея",
+        body: "Безпілотники, які вражають російські прифронтові міста, НРК, які доставляють на передову гуманітарну підмогу, та бойові НРК, які вражають цілі, — всі ці «сервіси» надає полк «Лава». Чи, може, холдинг «Лава»?"
+      },
+      {
+        heading: "Інсайт",
+        body: "В Україні відмінний сервіс — це база. Ми звикли до швидкої доставки, приємного обслуговування і якісної роботи. Цим славиться і «Лава», тільки вже на полі бою."
+      },
+      {
+        heading: "Рішення",
+        body: "• Класична реклама сервісів: наземна доставка, авіалінії та створення вражень\n• Головні герої — НРК і безпілотник: у найнебезпечніші місця відправляють саме їх\n• Тон — максимально серйозний, як у рекламі звичайного сервісу."
+      }
+    ]
+  },
+  {
+    id: "02",
+    tabLabel: "Kyivstar «Все разом»",
+    meta: "KYIVSTAR  //  ТАРИФ «ВСЕ РАЗОМ»",
+    title: "Рекламна кампанія контрактного тарифу",
+    cardBg: "#0095e8",
+    metaColor: "#d8f0ff",
+    titleColor: "#ffffff",
+    thumbnail: "./assets/case-02.png",
+    videos: [
+      {
+        id: "I4nM6MeKsVQ",
+        title: "ВСЕ РАЗОМ Контракт",
+        url: "https://www.youtube.com/watch?v=I4nM6MeKsVQ"
+      }
+    ],
+    role: "Розробила ідею, сценарій ролику, копі для ролику і ківіжуалу, сторіборд, презентацію, контролювала зйомки і монтаж. Це була моя перша ідея через місяць після стажування в агенції.",
+    bento: [
+      {
+        heading: "Проблема",
+        body: "Контрактний тариф вигідніший за тарифи по підписці, але про це не знають майбутні клієнти. Працюємо над залученням нових клієнтів і переходом на контракт існуючих абонентів."
+      },
+      {
+        heading: "Ідея",
+        body: "Показуємо цікаву буденну ситуацію, граючи з ефектом незавершеності дії, яка спонукає додивитись до кінця відео."
+      },
+      {
+        heading: "Інсайт",
+        body: "Тут ми не шукаємо інсайт, адже найважливіше в подачі великої кількості абстрактної інформації (а у нас тут аж 3 вигоди!) — це цікава форма. У нашому випадку це знайомий, трохи драматичний, грайливий сюжет з яскравими персонажами.",
+        wide: true
+      }
+    ]
+  },
+  {
+    id: "03",
+    tabLabel: "MEGOGO Books",
+    meta: "MEGOGO BOOKS  //  IAMIDEA",
+    title: "Креативна платформа «Уяви»",
+    cardBg: "#1bd1a5",
+    metaColor: "#143d32",
+    titleColor: "#111317",
+    thumbnail: "./assets/case-03.png",
+    videos: [
+      {
+        id: "xdhgEk4brv8",
+        title: "Уяви · Микола Луценко",
+        url: "https://www.youtube.com/watch?v=xdhgEk4brv8"
+      },
+      {
+        id: "MdnjugiP5yQ",
+        title: "Уяви · Дмитро Каднай",
+        url: "https://www.youtube.com/watch?v=MdnjugiP5yQ"
+      },
+      {
+        id: "B7Q_gIrUkfQ",
+        title: "Уяви · Дар'я Петрожицька",
+        url: "https://www.youtube.com/watch?v=B7Q_gIrUkfQ"
+      },
+      {
+        id: "e8D9amgXa5o",
+        title: "Уяви · Алла Малкін",
+        url: "https://www.youtube.com/watch?v=e8D9amgXa5o"
+      }
+    ],
+    role: "Розробила копірайти для роликів і ківіжуалів, створила сторіборди і презентацію клієнту, запропонувала акторів, контролювала зйомку і монтаж.",
+    bento: [
+      {
+        heading: "Виклик",
+        body: "MEGOGO Books — онлайн-книгарня зі швидкою доставкою, цінами і великим асортиментом. Проте так каже кожна книгарня, а людина обирає бренд за тим, що відчула. Як виокремити книгарню емоційно?"
+      },
+      {
+        heading: "Інсайт",
+        body: "У книжки є сила, якої немає в жодному іншому медіа: вона нічого не показує. Усе враження від книги створює читач, а точніше — його фантазія."
+      },
+      {
+        heading: "Ідея",
+        body: "Забрати з комунікації все зайве й лишити простір для уяви, який глядач заповнює сам. «Уяви» — це і запрошення пофантазувати, і кодове слово, з якого починається цікава історія. Після цього слова можна сказати будь-що — і воно спрацює!",
+        wide: true
+      }
+    ]
+  },
+  {
+    id: "04",
+    tabLabel: "Light Data",
+    meta: "KYIVSTAR  //  STARLINK LIGHT DATA",
+    title: "Рекламна кампанія супутникового звʼязку",
+    cardBg: "#0095e8",
+    metaColor: "#d8f0ff",
+    titleColor: "#ffffff",
+    thumbnail: "./assets/case-04.png",
+    videos: [
+      {
+        id: "E5fl3BOoRsY",
+        title: "Київстар + Starlink: космічний звʼязок",
+        url: "https://www.youtube.com/watch?v=E5fl3BOoRsY"
+      }
+    ],
+    role: "Придумала ідею разом з арт-директором, прописала копі, створила сторіборд, презентацію клієнту, контролювала процес зйомок, вносила правки при монтажі.",
+    bento: [
+      {
+        heading: "Виклик",
+        body: "Київстар першим в Україні запустив супутниковий зв’язок Light Data від Starlink для месенджерів і карт без наземного покриття. Як розповісти про складну технологію так, щоб люди відчули: «Тепер я завжди на зв’язку з близькими»?"
+      },
+      {
+        heading: "Інсайт",
+        body: "Кожне повідомлення тепер долітає до абонента, де б він не був. І його шлях — від супутника і назад — надзвичайно довга подорож, яку новітні технології дозволяють подолати миттю."
+      },
+      {
+        heading: "Ідея",
+        body: "Показуємо шлях одного меседжа так, як його б долала звичайна людина. Адже кожна переписка в місцях без мережі — це звʼязок з близькими.",
+        wide: true
+      }
+    ]
+  },
+  {
+    id: "05",
+    tabLabel: "Direct to Cell",
+    meta: "KYIVSTAR  //  DIRECT TO CELL",
+    title: "Технологія Starlink — «Є звʼязок»",
+    cardBg: "#0095e8",
+    metaColor: "#d8f0ff",
+    titleColor: "#ffffff",
+    thumbnail: "./assets/case-05.png",
+    videos: [
+      {
+        id: "z9BKrFxWpfU",
+        title: "Суперсила «Є зв’язок»",
+        url: "https://youtu.be/z9BKrFxWpfU"
+      }
+    ],
+    role: "Створила копі для ролику і радіо, сторіборд, презентацію клієнту, контролювала процес зйомок, вносила правки при монтажі.",
+    bento: [
+      {
+        heading: "Виклик",
+        body: "Київстар готується до зими з блекаутами. Мета — змінити сприйняття послуги «Є зв'язок»: сьогодні це вже не опція «про всяк випадок», а резервний канал, який рятує, коли зникає наземна мережа — підстраховка від тиші."
+      },
+      {
+        heading: "Ідея",
+        body: "Українці добре знають, коли може зникнути мережа, але такі ситуації все одно трапляються несподівано. Тому ми показуємо моменти, коли «Є зв’язок» стає не опцією, а необхідністю — і говоримо про це просто та прямо."
+      }
+    ]
+  }
+];
+
+let activeIndex = 0;
+let slideOffsets = [2, 942, 1882, 2822, 3762];
+let programmaticTarget = null;
+let programmaticTimer = null;
+
+const tabsEl = document.getElementById("carouselTabs");
+const counterEl = document.getElementById("carouselCounter");
+const prevBtn = document.getElementById("carouselPrev");
+const nextBtn = document.getElementById("carouselNext");
+const viewportEl = document.getElementById("carouselViewport");
+
+function buildBentoMarkup(bento) {
+  return bento
+    .map(
+      (card) => `
+      <article class="bento-card ${card.wide ? "is-wide" : ""}">
+        <h4 class="bento-heading">${card.heading}</h4>
+        <p class="bento-body">${card.body}</p>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function renderCarousel() {
+  viewportEl.innerHTML = CASES.map((item, idx) => {
+    const bentoHtml = buildBentoMarkup(item.bento);
+
+    return `
+      <section class="case-slide ${idx === 0 ? "is-active" : ""}" data-slide-index="${idx}" aria-label="${item.title}">
+        <div class="case-hero-card" style="background: ${item.cardBg};">
+          <button type="button" class="case-thumb-btn" data-open-video="${idx}" aria-label="Дивитись відео: ${item.title}">
+            <img src="${item.thumbnail}" alt="${item.title}" loading="${idx < 2 ? "eager" : "lazy"}" />
+            <span class="case-play-circle" aria-hidden="true">▶</span>
+          </button>
+          <div class="case-card-footer">
+            <div>
+              <p class="case-meta" style="color: ${item.metaColor};">${item.meta}</p>
+              <h3 class="case-title" style="color: ${item.titleColor};">${item.title}</h3>
+            </div>
+            <button type="button" class="case-watch-pill" data-open-video="${idx}">Дивитись →</button>
+          </div>
+        </div>
+
+        <div class="case-role-block">
+          <p class="case-role-label">Моя роль у проєкті</p>
+          <p class="case-role-copy">${item.role}</p>
+        </div>
+
+        <div class="bento-grid">
+          ${bentoHtml}
+        </div>
+      </section>
+    `;
+  }).join("");
+
+  tabsEl.innerHTML = CASES.map(
+    (item, idx) => `
+      <button
+        type="button"
+        role="tab"
+        class="carousel-tab ${idx === 0 ? "is-active" : ""}"
+        aria-selected="${idx === 0 ? "true" : "false"}"
+        data-tab-index="${idx}"
+        style="--chip-bg: ${item.cardBg}; --chip-color: ${item.titleColor};"
+      >${item.tabLabel}</button>
+    `
+  ).join("");
+
+  measureSlideMetrics();
+  updateCarousel(0, false);
+}
+
+function measureSlideMetrics() {
+  const slides = viewportEl.querySelectorAll(".case-slide");
+  if (!slides.length) return;
+  const edgePad = parseFloat(window.getComputedStyle(slides[0]).scrollMarginInlineStart || "72") || 72;
+  const maxScroll = Math.max(0, viewportEl.scrollWidth - viewportEl.clientWidth);
+  slideOffsets = Array.from(slides, (slide, idx) => {
+    if (idx === slides.length - 1) {
+      const endLeft = slide.offsetLeft + slide.offsetWidth + edgePad - viewportEl.clientWidth;
+      return Math.max(0, Math.min(maxScroll, Math.round(endLeft)));
+    }
+    return Math.max(0, Math.min(maxScroll, Math.round(slide.offsetLeft - edgePad)));
+  });
+}
+
+function getSlideTargetLeft(idx) {
+  return slideOffsets[idx] ?? idx * 940;
+}
+
+function findNearestSlideIndex(scrollLeft) {
+  let nearestIdx = 0;
+  let minDist = Infinity;
+  for (let i = 0; i < slideOffsets.length; i += 1) {
+    const dist = Math.abs(scrollLeft - slideOffsets[i]);
+    if (dist < minDist) {
+      minDist = dist;
+      nearestIdx = i;
+    }
+  }
+  return nearestIdx;
+}
+
+function clearProgrammaticLock() {
+  programmaticTarget = null;
+  if (programmaticTimer !== null) {
+    clearTimeout(programmaticTimer);
+    programmaticTimer = null;
+  }
+}
+
+function syncSlideIndicators(idx) {
+  const clamped = Math.max(0, Math.min(CASES.length - 1, idx));
+  activeIndex = clamped;
+  counterEl.textContent = `${clamped + 1} / ${CASES.length}`;
+  prevBtn.disabled = clamped === 0;
+  nextBtn.disabled = clamped === CASES.length - 1;
+
+  viewportEl.querySelectorAll(".case-slide").forEach((slide, i) => {
+    slide.classList.toggle("is-active", i === clamped);
+  });
+
+  tabsEl.querySelectorAll(".carousel-tab").forEach((tab, i) => {
+    const isActive = i === clamped;
+    tab.classList.toggle("is-active", isActive);
+    tab.setAttribute("aria-selected", String(isActive));
+  });
+}
+
+function updateCarousel(newIndex, animate = true) {
+  const clamped = Math.max(0, Math.min(CASES.length - 1, newIndex));
+  const targetLeft = getSlideTargetLeft(clamped);
+
+  clearProgrammaticLock();
+  syncSlideIndicators(clamped);
+
+  if (animate) {
+    programmaticTarget = clamped;
+    programmaticTimer = setTimeout(() => {
+      clearProgrammaticLock();
+      const settledIdx = findNearestSlideIndex(viewportEl.scrollLeft);
+      if (settledIdx !== activeIndex) {
+        syncSlideIndicators(settledIdx);
+      }
+    }, 650);
+  }
+
+  viewportEl.scrollTo({
+    left: targetLeft,
+    behavior: animate ? "smooth" : "instant"
+  });
+}
+
+prevBtn.addEventListener("click", () => updateCarousel(activeIndex - 1));
+nextBtn.addEventListener("click", () => updateCarousel(activeIndex + 1));
+
+tabsEl.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-tab-index]");
+  if (!tab) return;
+  updateCarousel(Number(tab.dataset.tabIndex));
+});
+
+viewportEl.addEventListener("click", (e) => {
+  const videoTrigger = e.target.closest("[data-open-video]");
+  const slideEl = e.target.closest(".case-slide");
+
+  if (slideEl && Number(slideEl.dataset.slideIndex) !== activeIndex) {
+    updateCarousel(Number(slideEl.dataset.slideIndex));
+    return;
+  }
+
+  if (videoTrigger) {
+    openVideoModal(Number(videoTrigger.dataset.openVideo));
+  }
+});
+
+// If user starts a manual trackpad/touch gesture mid-animation, release the button scroll lock immediately
+// Kept 100% passive so Safari keeps the carousel on its native async composited fast-scrolling thread
+viewportEl.addEventListener("wheel", () => {
+  if (programmaticTarget !== null) clearProgrammaticLock();
+}, { passive: true });
+
+viewportEl.addEventListener("touchstart", () => {
+  if (programmaticTarget !== null) clearProgrammaticLock();
+}, { passive: true });
+
+// Live-sync active chip/counter without triggering layout reflows or fighting button scroll animations
+let scrollSyncRaf = null;
+viewportEl.addEventListener("scroll", () => {
+  if (scrollSyncRaf !== null) return;
+  scrollSyncRaf = requestAnimationFrame(() => {
+    scrollSyncRaf = null;
+    const currentLeft = viewportEl.scrollLeft;
+
+    if (programmaticTarget !== null) {
+      const targetLeft = getSlideTargetLeft(programmaticTarget);
+      if (Math.abs(currentLeft - targetLeft) <= 4) {
+        clearProgrammaticLock();
+      }
+      return;
+    }
+
+    const idx = findNearestSlideIndex(currentLeft);
+    if (idx !== activeIndex) {
+      syncSlideIndicators(idx);
+    }
+  });
+}, { passive: true });
+
+// Keyboard navigation
+window.addEventListener("keydown", (e) => {
+  if (!videoModal.hidden) {
+    if (e.key === "Escape") closeVideoModal();
+    return;
+  }
+  if (e.key === "ArrowRight") updateCarousel(activeIndex + 1);
+  if (e.key === "ArrowLeft") updateCarousel(activeIndex - 1);
+});
+
+window.addEventListener("resize", () => {
+  measureSlideMetrics();
+  updateCarousel(activeIndex, false);
+});
+
+// Accordions
+document.querySelectorAll(".accordion-trigger").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".accordion-item");
+    const panel = item.querySelector(".accordion-panel");
+    const willOpen = !item.classList.contains("is-open");
+
+    item.classList.toggle("is-open", willOpen);
+    btn.setAttribute("aria-expanded", String(willOpen));
+    panel.hidden = !willOpen;
+  });
+});
+
+// Interactive 2-truths-1-lie quiz
+const quizOptionsEl = document.getElementById("quizOptions");
+const quizFeedbackEl = document.getElementById("quizFeedback");
+
+if (quizOptionsEl) {
+  quizOptionsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".quiz-option");
+    if (!btn) return;
+    const isLie = btn.dataset.answer === "lie";
+    if (isLie) {
+      btn.classList.add("is-lie");
+      quizFeedbackEl.textContent = "🎉 Бінго! Це і є вигадка — а решта три факти про мене справжні.";
+    } else {
+      btn.classList.add("is-truth");
+      quizFeedbackEl.textContent = "Ні, це правда! Спробуйте інший варіант 👇";
+    }
+  });
+}
+
+// Campaign Video Lightbox Modal (all videos from Notion + full campaign description below)
+const videoModal = document.getElementById("videoModal");
+const videoModalBox = document.getElementById("videoModalBox");
+const videoIframe = document.getElementById("videoIframe");
+const videoModalMeta = document.getElementById("videoModalMeta");
+const videoModalTitle = document.getElementById("videoModalTitle");
+const videoNowPlaying = document.getElementById("videoNowPlaying");
+const videoExternalLink = document.getElementById("videoExternalLink");
+const modalVideosSection = document.getElementById("modalVideosSection");
+const modalVideosLabel = document.getElementById("modalVideosLabel");
+const modalVideoGrid = document.getElementById("modalVideoGrid");
+const modalCaseDetails = document.getElementById("modalCaseDetails");
+
+let activeModalCaseIdx = null;
+
+function selectModalVideo(caseIdx, videoIdx) {
+  const item = CASES[caseIdx];
+  const video = item && item.videos[videoIdx];
+  if (!video) return;
+
+  videoIframe.src = `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`;
+  videoExternalLink.href = video.url;
+  videoNowPlaying.textContent =
+    item.videos.length > 1
+      ? `Ролик ${videoIdx + 1} з ${item.videos.length} · ${video.title}`
+      : video.title;
+
+  modalVideoGrid.querySelectorAll(".modal-video-card").forEach((btn, i) => {
+    const isCurrent = i === videoIdx;
+    btn.classList.toggle("is-active", isCurrent);
+    btn.setAttribute("aria-pressed", String(isCurrent));
+  });
+}
+
+function openVideoModal(caseIdx, videoIdx = 0) {
+  const item = CASES[caseIdx];
+  if (!item) return;
+
+  activeModalCaseIdx = caseIdx;
+  videoModalBox.style.setProperty("--modal-brand-bg", item.cardBg);
+  videoModalBox.style.setProperty("--modal-brand-color", item.titleColor);
+
+  videoModalMeta.textContent = item.meta;
+  videoModalTitle.textContent = item.title;
+
+  if (item.videos.length > 1) {
+    modalVideosSection.hidden = false;
+    modalVideosLabel.textContent = `УСІ РОЛИКИ КАМПАНІЇ (${item.videos.length})`;
+    modalVideoGrid.innerHTML = item.videos
+      .map(
+        (v, i) => `
+        <button
+          type="button"
+          class="modal-video-card ${i === videoIdx ? "is-active" : ""}"
+          data-modal-video-index="${i}"
+          aria-pressed="${i === videoIdx ? "true" : "false"}"
+        >
+          <span class="modal-video-thumb">
+            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" />
+            <span class="modal-video-badge">0${i + 1}</span>
+            <span class="modal-video-play" aria-hidden="true">▶</span>
+          </span>
+          <span class="modal-video-name">${v.title}</span>
+        </button>
+      `
+      )
+      .join("");
+  } else {
+    modalVideosSection.hidden = true;
+    modalVideoGrid.innerHTML = "";
+  }
+
+  modalCaseDetails.innerHTML = `
+    <div class="case-role-block">
+      <p class="case-role-label">Моя роль у проєкті</p>
+      <p class="case-role-copy">${item.role}</p>
+    </div>
+    <div class="bento-grid">
+      ${buildBentoMarkup(item.bento)}
+    </div>
+  `;
+
+  selectModalVideo(caseIdx, videoIdx);
+
+  videoModal.hidden = false;
+  const scrollWrap = videoModalBox.querySelector(".video-modal-scroll");
+  if (scrollWrap) scrollWrap.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+
+function closeVideoModal() {
+  videoModal.hidden = true;
+  videoIframe.src = "";
+  activeModalCaseIdx = null;
+  document.body.style.overflow = "";
+}
+
+modalVideoGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-modal-video-index]");
+  if (!btn || activeModalCaseIdx === null) return;
+  selectModalVideo(activeModalCaseIdx, Number(btn.dataset.modalVideoIndex));
+});
+
+videoModal.addEventListener("click", (e) => {
+  if (e.target.hasAttribute("data-close-modal")) {
+    closeVideoModal();
+  }
+});
+
+renderCarousel();
