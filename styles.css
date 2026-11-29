@@ -157,9 +157,9 @@ button {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 692px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 772px) minmax(384px, 1fr);
   align-items: center;
-  gap: 48px;
+  gap: 36px;
 }
 
 .hero-left {
@@ -229,24 +229,93 @@ button {
 }
 
 .brands-row {
+  --brand-gap: 12px;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 14px 18px;
+  flex-wrap: nowrap;
+  gap: 16px;
+  width: 100%;
+  max-width: 772px;
   margin-bottom: 32px;
+  min-width: 0;
 }
 
 .brands-label {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 500;
   color: #2d2d38;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.brands-list {
+.brands-marquee {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 500px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+}
+
+.brands-track {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  width: max-content;
+  will-change: transform;
+  animation: brands-marquee-scroll 16s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brands-marquee:hover .brands-track {
+    animation-play-state: paused;
+  }
+}
+
+.brands-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--brand-gap);
+  padding-right: var(--brand-gap);
+}
+
+@keyframes brands-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+  }
+
+  .brands-track {
+    animation: none;
+    flex-wrap: wrap;
+  }
+
+  .brands-group[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .brand-badge {
@@ -256,6 +325,7 @@ button {
   align-items: center;
   justify-content: center;
   padding-inline: 14px;
+  flex-shrink: 0;
 }
 
 .brand-kyivstar {
@@ -1530,9 +1600,198 @@ button {
     flex-shrink: 0;
   }
 
+  /* M1 — Mobile Hero: Mini Instax Right of Headline (Clean) */
+  .section-hero {
+    padding-block: 26px 44px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "intro photo"
+      "bio bio"
+      "brands brands"
+      "cta cta";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 0;
+  }
+
+  .hero-left {
+    display: contents;
+  }
+
+  .hero-intro {
+    grid-area: intro;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .greeting-wrap {
+    margin-bottom: 10px;
+    padding: 2px 10px 4px 8px;
+    margin-left: -6px;
+  }
+
+  .greeting-text {
+    font-size: clamp(22px, 6.4vw, 27px);
+  }
+
   .hero-headline {
-    font-size: 34px;
-    line-height: 42px;
+    margin: 0;
+    font-size: clamp(19px, 5.5vw, 26px);
+    line-height: 1.24;
+  }
+
+  .hero-right {
+    grid-area: photo;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 5px;
+    padding-bottom: 5px;
+  }
+
+  .instax-stack {
+    width: clamp(106px, 33vw, 146px);
+    height: clamp(122px, 38vw, 168px);
+  }
+
+  .instax-shadow {
+    border-radius: 12px;
+    border-width: 2px;
+    transform: translate(5px, 5px) rotate(2deg);
+  }
+
+  .instax-card {
+    border-radius: 12px;
+    border-width: 2px;
+    padding: 7px;
+    transform: rotate(2deg);
+  }
+
+  .instax-stack:hover .instax-card {
+    transform: rotate(2deg);
+  }
+
+  .instax-stack:hover .instax-shadow {
+    transform: translate(5px, 5px) rotate(2deg);
+  }
+
+  .instax-photo-frame {
+    height: 100%;
+    border-radius: 7px;
+    border-width: 1.5px;
+  }
+
+  .instax-caption {
+    display: none;
+  }
+
+  .bio-card {
+    grid-area: bio;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    padding: 18px;
+    border-radius: 16px;
+    border-width: 2px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .bio-card p {
+    font-size: 14.5px;
+    line-height: 21.5px;
+  }
+
+  .bio-card p + p {
+    margin-top: 14px;
+  }
+
+  .brands-row {
+    --brand-gap: 10px;
+    grid-area: brands;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .brands-label {
+    font-size: 15.5px;
+    white-space: normal;
+  }
+
+  .brands-marquee {
+    width: 100%;
+    max-width: 100%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 28px,
+      #000 calc(100% - 28px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 28px,
+      #000 calc(100% - 28px),
+      transparent 100%
+    );
+  }
+
+  .brands-track {
+    animation-duration: 15s;
+  }
+
+  .brand-badge {
+    height: 32px;
+    border-radius: 7px;
+    padding-inline: 10px;
+  }
+
+  .brand-kyivstar {
+    width: 92px;
+  }
+
+  .brand-kyivstar img {
+    height: 16.5px;
+  }
+
+  .brand-metro {
+    width: 78px;
+    font-size: 15px;
+  }
+
+  .brand-megogo {
+    width: 96px;
+    font-size: 14.5px;
+  }
+
+  .brand-khartiia {
+    width: 104px;
+  }
+
+  .brand-khartiia img {
+    height: 9.5px;
+  }
+
+  .hero-cta {
+    grid-area: cta;
+    justify-self: start;
+    width: 186px;
+    height: 50px;
+    border-radius: 14px;
+    border-width: 2px;
+    font-size: 22px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .hero-cta-eyes {
+    font-size: 20px;
   }
 
   .section-heading,
@@ -1542,15 +1801,6 @@ button {
 
   .year-text {
     font-size: 24px;
-  }
-
-  .instax-stack {
-    width: min(340px, 100%);
-    height: 450px;
-  }
-
-  .instax-photo-frame {
-    height: 360px;
   }
 
   .accordion-trigger {

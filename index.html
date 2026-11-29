@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body id="top">
   <!-- 01 — Header Bar -->
@@ -26,15 +26,17 @@
     <section class="section section-hero">
       <div class="container hero-grid">
         <div class="hero-left">
-          <div class="greeting-wrap">
-            <img src="./assets/highlighter-blue.svg" alt="" class="greeting-highlighter" aria-hidden="true" />
-            <span class="greeting-text">Привіт!</span>
-          </div>
+          <div class="hero-intro">
+            <div class="greeting-wrap">
+              <img src="./assets/highlighter-blue.svg" alt="" class="greeting-highlighter" aria-hidden="true" />
+              <span class="greeting-text">Привіт!</span>
+            </div>
 
-          <h1 class="hero-headline">
-            Я Анна Петрович,<br />
-            Junior+ Creative Copywriter
-          </h1>
+            <h1 class="hero-headline">
+              Я Анна Петрович,<br />
+              Junior+ Creative Copywriter
+            </h1>
+          </div>
 
           <div class="bio-card">
             <p>Завдяки журналістиці я навчилася знаходити справжні історії. Завдяки квест-дизайну ігор — створювати досвід, у який хочеться зануритися.</p>
@@ -42,19 +44,51 @@
           </div>
 
           <div class="brands-row">
-            <span class="brands-label">Мені довіряли:</span>
-            <div class="brands-list">
-              <div class="brand-badge brand-kyivstar" title="Kyivstar">
-                <img src="./assets/kyivstar-ua.svg" alt="КИЇВСТАР" />
-              </div>
-              <div class="brand-badge brand-metro" title="METRO">
-                <span>METRO</span>
-              </div>
-              <div class="brand-badge brand-megogo" title="MEGOGO">
-                <span>MEGOGO</span>
-              </div>
-              <div class="brand-badge brand-khartiia" title="ХАРТІЯ">
-                <img src="./assets/khartiia.svg" alt="ХАРТІЯ" />
+            <span class="brands-label">Мені довіряли такі бренди:</span>
+            <div class="brands-marquee" aria-label="Київстар, METRO, MEGOGO, Хартія">
+              <div class="brands-track">
+                <div class="brands-group">
+                  <div class="brand-badge brand-kyivstar" title="Kyivstar">
+                    <img src="./assets/kyivstar-ua.svg" alt="КИЇВСТАР" />
+                  </div>
+                  <div class="brand-badge brand-metro" title="METRO">
+                    <span>METRO</span>
+                  </div>
+                  <div class="brand-badge brand-megogo" title="MEGOGO">
+                    <span>MEGOGO</span>
+                  </div>
+                  <div class="brand-badge brand-khartiia" title="ХАРТІЯ">
+                    <img src="./assets/khartiia.svg" alt="ХАРТІЯ" />
+                  </div>
+                </div>
+                <div class="brands-group" aria-hidden="true">
+                  <div class="brand-badge brand-kyivstar">
+                    <img src="./assets/kyivstar-ua.svg" alt="" />
+                  </div>
+                  <div class="brand-badge brand-metro">
+                    <span>METRO</span>
+                  </div>
+                  <div class="brand-badge brand-megogo">
+                    <span>MEGOGO</span>
+                  </div>
+                  <div class="brand-badge brand-khartiia">
+                    <img src="./assets/khartiia.svg" alt="" />
+                  </div>
+                </div>
+                <div class="brands-group" aria-hidden="true">
+                  <div class="brand-badge brand-kyivstar">
+                    <img src="./assets/kyivstar-ua.svg" alt="" />
+                  </div>
+                  <div class="brand-badge brand-metro">
+                    <span>METRO</span>
+                  </div>
+                  <div class="brand-badge brand-megogo">
+                    <span>MEGOGO</span>
+                  </div>
+                  <div class="brand-badge brand-khartiia">
+                    <img src="./assets/khartiia.svg" alt="" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -152,7 +186,7 @@
           </div>
 
           <div class="carousel-controls" aria-label="Навігація по кейсах">
-            <span class="carousel-counter" id="carouselCounter">1 / 5</span>
+            <span class="carousel-counter" id="carouselCounter">1 / 6</span>
             <button class="carousel-arrow" id="carouselPrev" type="button" aria-label="Попередній кейс">←</button>
             <button class="carousel-arrow carousel-arrow-next" id="carouselNext" type="button" aria-label="Наступний кейс">→</button>
           </div>
@@ -332,6 +366,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
