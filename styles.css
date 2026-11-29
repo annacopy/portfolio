@@ -1456,16 +1456,35 @@ button {
   }
 
   .header-brand {
-    gap: 8px;
+    gap: 10px;
   }
 
   .header-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.15;
+  }
+
+  .header-brand-name {
     font-size: 15.5px;
-    line-height: 1.2;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .header-brand-dot {
+    display: none;
+  }
+
+  .header-brand-role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    white-space: nowrap;
   }
 
   .header-emoji {
-    font-size: 22px;
+    font-size: 26px;
   }
 
   .header-cta {
