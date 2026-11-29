@@ -954,20 +954,37 @@ button {
   border: var(--border);
   border-radius: 20px;
   box-shadow: 5px 5px 0 var(--ink);
-  padding: 24px 28px 26px;
-  min-height: 248px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 242px;
 }
 
 .bento-card.is-wide {
   grid-column: span 2;
-  min-height: 185px;
+  min-height: 170px;
+}
+
+.bento-header {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-bottom: 2px solid var(--ink);
 }
 
 .bento-heading {
-  margin: 0 0 12px;
-  font-size: 19px;
+  margin: 0;
+  font-size: 16.5px;
   font-weight: 700;
-  color: var(--ink);
+  line-height: 1.25;
+  color: inherit;
+}
+
+.bento-content {
+  padding: 20px 26px 24px;
+  flex: 1 1 auto;
 }
 
 .bento-body {
@@ -1378,9 +1395,18 @@ button {
 }
 
 .modal-case-details .bento-card {
-  padding: 18px 20px;
+  padding: 0;
   box-shadow: 4px 4px 0 var(--ink);
   min-height: 0;
+}
+
+.modal-case-details .bento-header {
+  min-height: 44px;
+  padding: 10px 20px;
+}
+
+.modal-case-details .bento-content {
+  padding: 16px 20px 20px;
 }
 
 .modal-case-details .bento-card.is-wide {
