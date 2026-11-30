@@ -241,8 +241,9 @@ button {
 }
 
 .brands-label {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 500;
+  line-height: 1.22;
   color: #2d2d38;
   white-space: nowrap;
   flex-shrink: 0;
@@ -252,7 +253,7 @@ button {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 500px;
+  max-width: 580px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to right,
@@ -1765,6 +1766,10 @@ button {
   .brands-label {
     font-size: 15.5px;
     white-space: normal;
+  }
+
+  .brands-label-br {
+    display: none;
   }
 
   .brands-marquee {
