@@ -7,7 +7,7 @@ const CASES = [
     cardBg: "#232724",
     metaColor: "#c9c6b8",
     titleColor: "#faf6f0",
-    thumbnail: "./assets/case-01.png",
+    thumbnail: "./assets/case-01.jpg",
     videos: [
       {
         id: "JWRQS2YrlO8",
@@ -84,7 +84,7 @@ const CASES = [
     cardBg: "#1bd1a5",
     metaColor: "#143d32",
     titleColor: "#111317",
-    thumbnail: "./assets/case-03.png",
+    thumbnail: "./assets/case-03.jpg",
     videos: [
       {
         id: "xdhgEk4brv8",
@@ -132,7 +132,7 @@ const CASES = [
     cardBg: "#0095e8",
     metaColor: "#d8f0ff",
     titleColor: "#ffffff",
-    thumbnail: "./assets/case-04.png",
+    thumbnail: "./assets/case-04.jpg",
     videos: [
       {
         id: "E5fl3BOoRsY",
@@ -165,7 +165,7 @@ const CASES = [
     cardBg: "#0095e8",
     metaColor: "#d8f0ff",
     titleColor: "#ffffff",
-    thumbnail: "./assets/case-05.png",
+    thumbnail: "./assets/case-05.jpg",
     videos: [
       {
         id: "z9BKrFxWpfU",
@@ -354,6 +354,8 @@ function syncSlideIndicators(idx) {
     tab.classList.toggle("is-active", isActive);
     tab.setAttribute("aria-selected", String(isActive));
   });
+
+  scheduleSlidePrewarm(clamped);
 }
 
 function updateCarousel(newIndex, animate = true) {
@@ -438,7 +440,7 @@ viewportEl.addEventListener("scroll", () => {
 
 // Keyboard navigation
 window.addEventListener("keydown", (e) => {
-  if (!videoModal.hidden) {
+  if (isModalOpen()) {
     if (e.key === "Escape") closeVideoModal();
     return;
   }
@@ -484,8 +486,10 @@ if (quizOptionsEl) {
 }
 
 // Campaign Video Lightbox Modal (all videos from Notion + full campaign description below)
+const YT_ORIGIN = "https://www.youtube.com";
 const videoModal = document.getElementById("videoModal");
 const videoModalBox = document.getElementById("videoModalBox");
+const videoEmbedWrap = videoModalBox ? videoModalBox.querySelector(".video-embed-wrap") : null;
 const videoIframe = document.getElementById("videoIframe");
 const videoModalMeta = document.getElementById("videoModalMeta");
 const videoModalTitle = document.getElementById("videoModalTitle");
@@ -497,13 +501,224 @@ const modalVideoGrid = document.getElementById("modalVideoGrid");
 const modalCaseDetails = document.getElementById("modalCaseDetails");
 
 let activeModalCaseIdx = null;
+let prewarmStarted = false;
+let prewarmedVideoId = null;
+let prewarmIframeReady = false;
+let pendingPlayVideoId = null;
+let slidePrewarmTimer = null;
+let reWarmTimer = null;
+const preloadedImages = new Set();
+
+function isModalOpen() {
+  return !videoModal.classList.contains("is-closed") && !videoModal.hidden;
+}
+
+function getYouTubeThumbUrl(videoId) {
+  return `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+}
+
+function getYouTubeFallbackThumbUrl(videoId) {
+  return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+}
+
+function buildYouTubeEmbedUrl(videoId, autoplay) {
+  const params = new URLSearchParams({
+    rel: "0",
+    playsinline: "1",
+    enablejsapi: "1"
+  });
+  if (autoplay) {
+    params.set("autoplay", "1");
+  }
+  if (window.location.origin && window.location.origin.startsWith("http")) {
+    params.set("origin", window.location.origin);
+  }
+  return `${YT_ORIGIN}/embed/${videoId}?${params.toString()}`;
+}
+
+function sendYouTubeCommand(func) {
+  if (!videoIframe || !videoIframe.contentWindow) return;
+  try {
+    videoIframe.contentWindow.postMessage(
+      JSON.stringify({ event: "command", func, args: "" }),
+      YT_ORIGIN
+    );
+  } catch (_) {
+    // Ignore cross-origin postMessage errors before iframe navigates to YouTube
+  }
+}
+
+function runWhenIdle(fn, timeout = 3000) {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(fn, { timeout });
+  } else {
+    setTimeout(fn, Math.min(timeout, 1200));
+  }
+}
+
+function shouldAllowBackgroundPreload() {
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!conn) return true;
+  if (conn.saveData) return false;
+  if (conn.effectiveType === "slow-2g" || conn.effectiveType === "2g") return false;
+  return true;
+}
+
+function injectPreconnect(href) {
+  if (document.querySelector(`link[rel="preconnect"][href="${href}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "preconnect";
+  link.href = href;
+  link.crossOrigin = "anonymous";
+  document.head.appendChild(link);
+}
+
+function preloadImageLowPriority(url, fallbackUrl = null) {
+  if (!url || preloadedImages.has(url)) return Promise.resolve();
+  preloadedImages.add(url);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = "async";
+    if ("fetchPriority" in img) img.fetchPriority = "low";
+    img.onload = () => resolve();
+    img.onerror = () => {
+      if (fallbackUrl && !preloadedImages.has(fallbackUrl)) {
+        preloadedImages.add(fallbackUrl);
+        const fb = new Image();
+        fb.decoding = "async";
+        if ("fetchPriority" in fb) fb.fetchPriority = "low";
+        fb.onload = fb.onerror = () => resolve();
+        fb.src = fallbackUrl;
+      } else {
+        resolve();
+      }
+    };
+    img.src = url;
+  });
+}
+
+function prewarmEmbedForSlide(caseIdx) {
+  if (!shouldAllowBackgroundPreload() || isModalOpen()) return;
+  const item = CASES[caseIdx];
+  const firstVideo = item && item.videos && item.videos[0];
+  if (!firstVideo) return;
+  if (prewarmedVideoId === firstVideo.id) return;
+
+  prewarmedVideoId = firstVideo.id;
+  prewarmIframeReady = false;
+  pendingPlayVideoId = null;
+  videoIframe.src = buildYouTubeEmbedUrl(firstVideo.id, false);
+}
+
+function scheduleSlidePrewarm(caseIdx) {
+  if (!prewarmStarted || isModalOpen()) return;
+  if (slidePrewarmTimer !== null) clearTimeout(slidePrewarmTimer);
+  slidePrewarmTimer = setTimeout(() => {
+    slidePrewarmTimer = null;
+    runWhenIdle(() => prewarmEmbedForSlide(caseIdx), 2000);
+  }, 600);
+}
+
+function startBackgroundYouTubePreload() {
+  if (prewarmStarted || !shouldAllowBackgroundPreload()) return;
+  prewarmStarted = true;
+
+  // 1. Warm DNS + TLS connections to YouTube & thumbnail CDN while browser is idle
+  injectPreconnect(YT_ORIGIN);
+  injectPreconnect("https://i.ytimg.com");
+
+  // 2. Pre-warm the active carousel slide's YouTube player (silent, no autoplay)
+  prewarmEmbedForSlide(activeIndex);
+
+  // 3. Gently queue YouTube preview images + remaining carousel thumbnails one-by-one at low priority
+  const imageQueue = [];
+  CASES.forEach((item, idx) => {
+    if (idx >= 2 && item.thumbnail) {
+      imageQueue.push([item.thumbnail, null]);
+    }
+    if (item.videos && item.videos.length > 1) {
+      item.videos.forEach((v) => {
+        imageQueue.push([getYouTubeThumbUrl(v.id), getYouTubeFallbackThumbUrl(v.id)]);
+      });
+    }
+  });
+
+  let queueIdx = 0;
+  function pumpQueue() {
+    if (queueIdx >= imageQueue.length) return;
+    const [url, fallbackUrl] = imageQueue[queueIdx++];
+    preloadImageLowPriority(url, fallbackUrl).then(() => {
+      runWhenIdle(pumpQueue, 2500);
+    });
+  }
+  runWhenIdle(pumpQueue, 2500);
+}
+
+if (videoIframe) {
+  videoIframe.addEventListener("load", () => {
+    if (!prewarmedVideoId) return;
+    prewarmIframeReady = true;
+    try {
+      videoIframe.contentWindow.postMessage(
+        JSON.stringify({ event: "listening", id: 1 }),
+        YT_ORIGIN
+      );
+    } catch (_) {
+      // Ignore if iframe is at about:blank
+    }
+    if (isModalOpen() && pendingPlayVideoId === prewarmedVideoId) {
+      sendYouTubeCommand("playVideo");
+    }
+  });
+}
+
+window.addEventListener("message", (e) => {
+  if (e.origin !== YT_ORIGIN || !isModalOpen() || !pendingPlayVideoId) return;
+  let data = e.data;
+  if (typeof data === "string") {
+    try {
+      data = JSON.parse(data);
+    } catch (_) {
+      return;
+    }
+  }
+  if (!data || typeof data !== "object") return;
+  if (data.event === "onReady" || (data.event === "infoDelivery" && data.info && data.info.playerState === 1)) {
+    if (data.event === "onReady") {
+      sendYouTubeCommand("playVideo");
+    }
+    pendingPlayVideoId = null;
+  }
+});
 
 function selectModalVideo(caseIdx, videoIdx) {
   const item = CASES[caseIdx];
   const video = item && item.videos[videoIdx];
   if (!video) return;
 
-  videoIframe.src = `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`;
+  if (videoEmbedWrap) {
+    const posterUrl = videoIdx === 0 && item.thumbnail ? item.thumbnail : getYouTubeThumbUrl(video.id);
+    videoEmbedWrap.style.backgroundImage = `url("${posterUrl}")`;
+  }
+
+  if (prewarmedVideoId === video.id) {
+    // Reuse already-warm YouTube embed without reloading the iframe
+    pendingPlayVideoId = video.id;
+    if (prewarmIframeReady) {
+      sendYouTubeCommand("playVideo");
+      setTimeout(() => {
+        if (isModalOpen() && pendingPlayVideoId === video.id) {
+          sendYouTubeCommand("playVideo");
+        }
+      }, 200);
+    }
+  } else {
+    prewarmedVideoId = video.id;
+    prewarmIframeReady = false;
+    pendingPlayVideoId = null;
+    videoIframe.src = buildYouTubeEmbedUrl(video.id, true);
+  }
+
   videoExternalLink.href = video.url;
   videoNowPlaying.textContent =
     item.videos.length > 1
@@ -520,6 +735,15 @@ function selectModalVideo(caseIdx, videoIdx) {
 function openVideoModal(caseIdx, videoIdx = 0) {
   const item = CASES[caseIdx];
   if (!item) return;
+
+  if (slidePrewarmTimer !== null) {
+    clearTimeout(slidePrewarmTimer);
+    slidePrewarmTimer = null;
+  }
+  if (reWarmTimer !== null) {
+    clearTimeout(reWarmTimer);
+    reWarmTimer = null;
+  }
 
   activeModalCaseIdx = caseIdx;
   videoModalBox.style.setProperty("--modal-brand-bg", item.cardBg);
@@ -541,7 +765,7 @@ function openVideoModal(caseIdx, videoIdx = 0) {
           aria-pressed="${i === videoIdx ? "true" : "false"}"
         >
           <span class="modal-video-thumb">
-            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" />
+            <img src="${getYouTubeThumbUrl(v.id)}" onerror="this.onerror=null;this.src='${getYouTubeFallbackThumbUrl(v.id)}'" alt="${v.title}" decoding="async" />
             <span class="modal-video-badge">0${i + 1}</span>
             <span class="modal-video-play" aria-hidden="true">▶</span>
           </span>
@@ -565,19 +789,37 @@ function openVideoModal(caseIdx, videoIdx = 0) {
     </div>
   `;
 
+  videoModal.hidden = false;
+  videoModal.classList.remove("is-closed");
+  videoModal.setAttribute("aria-hidden", "false");
+  videoModal.removeAttribute("inert");
+
   selectModalVideo(caseIdx, videoIdx);
 
-  videoModal.hidden = false;
   const scrollWrap = videoModalBox.querySelector(".video-modal-scroll");
   if (scrollWrap) scrollWrap.scrollTop = 0;
   document.body.style.overflow = "hidden";
 }
 
 function closeVideoModal() {
-  videoModal.hidden = true;
-  videoIframe.src = "";
+  videoModal.classList.add("is-closed");
+  videoModal.setAttribute("aria-hidden", "true");
+  videoModal.setAttribute("inert", "");
+  pendingPlayVideoId = null;
+  prewarmedVideoId = null;
+  prewarmIframeReady = false;
+  videoIframe.src = "about:blank";
   activeModalCaseIdx = null;
   document.body.style.overflow = "";
+
+  // Re-warm active slide in the background after modal closes
+  if (prewarmStarted && shouldAllowBackgroundPreload()) {
+    if (reWarmTimer !== null) clearTimeout(reWarmTimer);
+    reWarmTimer = setTimeout(() => {
+      reWarmTimer = null;
+      runWhenIdle(() => prewarmEmbedForSlide(activeIndex), 2500);
+    }, 1200);
+  }
 }
 
 modalVideoGrid.addEventListener("click", (e) => {
@@ -591,6 +833,17 @@ videoModal.addEventListener("click", (e) => {
     closeVideoModal();
   }
 });
+
+// Kick off low-priority YouTube preview & player preloading only after main page finishes loading
+if (document.readyState === "complete") {
+  runWhenIdle(startBackgroundYouTubePreload, 2500);
+} else {
+  window.addEventListener(
+    "load",
+    () => runWhenIdle(startBackgroundYouTubePreload, 2500),
+    { once: true }
+  );
+}
 
 // Scroll to exact top (y=0) when clicking header brand link
 const headerBrandLink = document.querySelector(".header-brand");
