@@ -13,17 +13,18 @@ const CASES = [
         id: "JWRQS2YrlO8",
         title: "Прямі рейси прямо в ціль",
         url: "https://youtu.be/JWRQS2YrlO8"
-      },
-      {
-        id: "CmWZDaSGtQk",
-        title: "Даруємо враження, фіксуємо ураження",
-        url: "https://youtu.be/CmWZDaSGtQk"
-      },
-      {
-        id: "34QpG3BYgx4",
-        title: "Доставка підтримки прямо в руки",
-        url: "https://youtu.be/34QpG3BYgx4"
       }
+      // Hidden until officially released:
+      // {
+      //   id: "CmWZDaSGtQk",
+      //   title: "Даруємо враження, фіксуємо ураження",
+      //   url: "https://youtu.be/CmWZDaSGtQk"
+      // },
+      // {
+      //   id: "34QpG3BYgx4",
+      //   title: "Доставка підтримки прямо в руки",
+      //   url: "https://youtu.be/34QpG3BYgx4"
+      // }
     ],
     role: "Розробила креативну ідею і адаптувала до трьох роликів, написала войсовери, створила сторіборди, підібрала екзекʼюшени і музику, створила копі для кв, презентувала ідею клієнту, контролювала монтаж.",
     bento: [
