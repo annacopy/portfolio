@@ -196,37 +196,25 @@
     .side-heading-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding-bottom: 1.8mm;
+      padding-bottom: 1.6mm;
       border-bottom: 1.6px solid var(--ink);
     }
 
     .side-heading-badge {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      padding: 2.5px 9px;
+      width: 100%;
+      padding: 4.5px 9.5px;
       background: var(--yellow);
-      border: 1.6px solid var(--ink);
-      border-radius: 7px;
-      box-shadow: 2px 2px 0 var(--ink);
+      border: none;
+      border-radius: 3px;
+      box-shadow: none;
       font-size: 8.4pt;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--ink);
       text-transform: uppercase;
       line-height: 1.15;
-    }
-
-    .side-heading-badge.badge-pink {
-      background: var(--pink);
-    }
-
-    .side-heading-badge.badge-green {
-      background: var(--green);
-    }
-
-    .side-heading-badge.badge-white {
-      background: var(--card);
     }
 
     /* Uniform 7.4pt body across sidebar & main */
@@ -372,19 +360,22 @@
     .lang-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      align-items: center;
+      gap: 14px;
+      padding-top: 0.5mm;
     }
 
     .lang-chip {
       display: inline-flex;
       align-items: center;
-      padding: 3.5px 8px;
-      background: var(--card);
-      border: 1.6px solid var(--ink);
-      border-radius: 7px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
       font-size: 7.8pt;
       font-weight: 700;
       color: var(--ink);
+      line-height: 1.3;
     }
 
     /* Courses & Education */
@@ -541,13 +532,14 @@
     }
 
     .exp-title-marker {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      padding: 2.5px 10px;
+      width: 100%;
+      padding: 4.5px 10px;
       background: var(--yellow);
-      border: 1.6px solid var(--ink);
-      border-radius: 7px;
-      box-shadow: 2px 2px 0 var(--ink);
+      border: none;
+      border-radius: 3px;
+      box-shadow: none;
       font-size: 8.6pt;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -715,7 +707,7 @@
   <div class="screen-toolbar">
     <a href="./index.html" class="toolbar-btn">← Назад до портфоліо</a>
     <div class="toolbar-actions">
-      <a href="./assets/Anna_Petrovych_CV.pdf?v=3" download="CV_Анна_Петрович.pdf" class="toolbar-btn toolbar-btn-yellow">Завантажити PDF ↓</a>
+      <a href="./assets/Anna_Petrovych_CV.pdf?v=4" download="CV_Анна_Петрович.pdf" class="toolbar-btn toolbar-btn-yellow">Завантажити PDF ↓</a>
       <button type="button" class="toolbar-btn toolbar-btn-pink" onclick="window.print()">Друкувати / Зберегти PDF</button>
     </div>
   </div>
@@ -775,18 +767,18 @@
         <!-- Languages -->
         <section class="side-section">
           <div class="side-heading-wrap">
-            <span class="side-heading-badge badge-pink">Мови</span>
+            <span class="side-heading-badge">Мови</span>
           </div>
           <div class="lang-row">
-            <span class="lang-chip">Англійська · B2</span>
-            <span class="lang-chip">Чеська · B1</span>
+            <span class="lang-chip">Англійська — B2</span>
+            <span class="lang-chip">Чеська — B1</span>
           </div>
         </section>
 
         <!-- Courses -->
         <section class="side-section">
           <div class="side-heading-wrap">
-            <span class="side-heading-badge badge-green">Курси</span>
+            <span class="side-heading-badge">Курси</span>
           </div>
           <div class="edu-group">
             <div class="edu-year">2025</div>
@@ -806,7 +798,7 @@
         <!-- Education -->
         <section class="side-section">
           <div class="side-heading-wrap">
-            <span class="side-heading-badge badge-white">Освіта</span>
+            <span class="side-heading-badge">Освіта</span>
           </div>
           <div class="edu-group">
             <div class="edu-year">2015</div>
