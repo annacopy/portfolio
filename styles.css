@@ -649,10 +649,15 @@ button {
 }
 
 /* Interactive Quiz inside About 03 */
-.quiz-prompt {
-  margin-bottom: 14px !important;
-  font-weight: 700 !important;
-  color: var(--ink) !important;
+.quiz-lie-badge {
+  display: none;
+  margin-left: auto;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quiz-option.is-lie .quiz-lie-badge {
+  display: inline;
 }
 
 .quiz-options {
@@ -716,6 +721,12 @@ button {
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .cv-btn {
@@ -845,6 +856,14 @@ button {
   font-weight: 500;
   line-height: 27px;
   color: var(--ink-body);
+}
+
+.portfolio-intro p {
+  margin: 0;
+}
+
+.portfolio-intro p + p {
+  margin-top: 14px;
 }
 
 /* Carousel Viewport & Slides — Native Instagram/TikTok Horizontal Scroll Snap */
@@ -1115,30 +1134,30 @@ button {
 
 /* Carousel Tabs & Hint */
 .portfolio-footer-nav {
-  margin-top: 44px;
+  margin-top: 40px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .carousel-tabs {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .carousel-tab {
-  height: 40px;
-  padding-inline: 18px;
+  height: 38px;
+  padding-inline: 14px;
   border-radius: 999px;
   background: rgba(255, 253, 249, 0.85);
   border: 1.5px solid rgba(31, 31, 38, 0.25);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink);
+  white-space: nowrap;
   transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
 }
 
