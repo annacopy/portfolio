@@ -614,8 +614,9 @@ function startBackgroundYouTubePreload() {
   if (prewarmStarted || !shouldAllowBackgroundPreload()) return;
   prewarmStarted = true;
 
-  // 1. Warm DNS + TLS connections to YouTube & thumbnail CDN while browser is idle
+  // 1. Warm DNS + TLS connections to YouTube player & thumbnail CDNs while browser is idle
   injectPreconnect(YT_ORIGIN);
+  injectPreconnect("https://s.ytimg.com");
   injectPreconnect("https://i.ytimg.com");
 
   // 2. Pre-warm the active carousel slide's YouTube player (silent, no autoplay)
@@ -692,23 +693,14 @@ function selectModalVideo(caseIdx, videoIdx) {
     videoEmbedWrap.style.backgroundImage = `url("${posterUrl}")`;
   }
 
-  if (prewarmedVideoId === video.id) {
-    // Reuse already-warm YouTube embed without reloading the iframe
-    pendingPlayVideoId = video.id;
-    if (prewarmIframeReady) {
-      sendYouTubeCommand("playVideo");
-      setTimeout(() => {
-        if (isModalOpen() && pendingPlayVideoId === video.id) {
-          sendYouTubeCommand("playVideo");
-        }
-      }, 200);
-    }
-  } else {
-    prewarmedVideoId = video.id;
-    prewarmIframeReady = false;
-    pendingPlayVideoId = null;
-    videoIframe.src = buildYouTubeEmbedUrl(video.id, true);
-  }
+  // Navigate synchronously inside the click handler with autoplay=1 so browsers
+  // delegate user activation into the cross-origin YouTube iframe (postMessage
+  // playVideo on a hidden prewarmed iframe is blocked by browser autoplay policies).
+  // YouTube player assets & TLS connections remain warm in browser cache from preloading.
+  prewarmedVideoId = video.id;
+  prewarmIframeReady = false;
+  pendingPlayVideoId = video.id;
+  videoIframe.src = buildYouTubeEmbedUrl(video.id, true);
 
   videoExternalLink.href = video.url;
   videoNowPlaying.textContent =
